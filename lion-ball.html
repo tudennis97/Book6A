@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<!-- 8964習維尼中華民國臺獨　創作者：ㄉㄨˋㄕˋㄅㄧㄣ+Claude AI -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>舞獅繡球 ── 學華語向前走 第六冊 第五課 新年的風俗</title>
+<meta name="description" content="配合《學華語向前走》第六冊第五課〈新年的風俗〉的聲調消除遊戲：舞獅把繡球射到同聲調的字旁邊，三顆連在一起就會消失。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+/* 8964習維尼中華民國臺獨　創作者：ㄉㄨˋㄕˋㄅㄧㄣ+Claude AI */
+/* Layout: 單欄 — 學生資料、遊戲畫面（繡球軌道＋舞獅）、發射台（目前的繡球與下一顆）、聲調圖例、說明與排行榜、用字與課文 */
+:root{
+  --bg:#f6ecd9; --paper:#fffaf0; --ink:#3a2418; --muted:#76604f; --line:#e2cba6;
+  --red:#c8323a; --gold:#e8a63a; --gold2:#a8701a; --go:#2f9e5b; --stop:#d9453b; --sky:#2b7fc1;
+  --kai:"LXGW WenKai TC","BiauKai","DFKai-SB","KaiTi","STKaiti",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(circle at 10% 0%,rgba(255,214,140,.55),rgba(255,214,140,0) 45%),var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+  padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-block:12px 28px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
+header h1{margin:0;font-family:var(--kai);font-weight:700;font-size:2rem;line-height:1.2;letter-spacing:.04em}
+header h1 span{display:inline-block;background:var(--red);color:#fff;padding:0 .25em;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;margin-left:.1em}
+header p{margin:0;color:var(--muted);font-size:.9rem}
+
+.who{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.fields{display:grid;grid-template-columns:2fr 1fr 1.4fr auto;gap:8px;align-items:end}
+.fields label{display:flex;flex-direction:column;font-size:.78rem;color:var(--muted);gap:3px;min-width:0}
+.fields input{font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:7px;padding:7px 9px;width:100%;min-width:0}
+.fields input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.opts{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.86rem;color:var(--muted)}
+.opts label{display:flex;align-items:center;gap:5px;cursor:pointer}
+@media (max-width:560px){.fields{grid-template-columns:1fr 1fr}.fields label.school{grid-column:1/-1}.fields .start{grid-column:1/-1}}
+
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 14px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+button.primary:hover{filter:brightness(1.07)}
+button.ghost{background:transparent}
+
+.screen{position:relative;border-radius:14px;overflow:hidden;background:#2a140c;border:3px solid #6a3a1c;box-shadow:0 0 0 2px #d8a64a,0 14px 34px rgba(60,30,10,.35)}
+canvas#cv{display:block;width:100%;height:auto;aspect-ratio:800/600;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+#ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(40,18,8,.55)}
+#ov[hidden]{display:none!important}
+.card{background:var(--paper);border-radius:14px;width:min(540px,100%);max-height:100%;overflow:auto;padding:16px 18px;
+  box-shadow:0 12px 30px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:10px}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;color:var(--muted);font-weight:700}
+.card h2{margin:0;font-family:var(--kai);font-size:1.6rem;line-height:1.25;text-wrap:balance}
+.card p{margin:0}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lv{display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 4px;border:2px solid var(--line);border-radius:10px;background:#fff}
+.lv b{font-family:var(--kai);font-size:1.3rem}
+.lv span{font-size:.72rem;color:var(--muted);text-align:center;line-height:1.35}
+.lv.on{border-color:var(--red);background:#fdeceb}
+.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.sg{display:flex;flex-direction:column;align-items:center;padding:4px 2px;border:2px solid var(--line);border-radius:9px;background:#fff;line-height:1.2}
+.sg b{font-size:1.05rem}
+.sg span{font-size:.66rem;color:var(--muted);white-space:nowrap}
+.sg.on{border-color:var(--red);background:#fdeceb}
+.sg:disabled{opacity:.45;cursor:default}
+@media (max-width:560px){.stages{grid-template-columns:repeat(3,1fr)}}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat div{background:#f7efe1;border-radius:10px;padding:6px;text-align:center}
+.stat b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:.75rem;color:var(--muted)}
+.wronglist{margin:0;padding-left:1.2em;font-size:.92rem;color:var(--muted)}
+.wronglist b{color:var(--ink);font-family:var(--kai);font-size:1.15rem}
+#toast{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);background:rgba(30,14,6,.88);color:#fff;font-weight:700;
+  padding:5px 16px;border-radius:999px;font-size:.92rem;pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+#toast[hidden]{display:none!important}
+
+/* 發射台 */
+.launch{display:grid;grid-template-columns:auto 1fr auto auto;gap:6px 14px;align-items:center;background:linear-gradient(#6e2a18,#4a170c);color:#fff;
+  border-radius:12px;padding:10px 14px;border:2px solid #8a4a26;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 16px rgba(60,30,10,.25);min-height:104px}
+.launch canvas.big{width:76px;height:76px;display:block}
+.linfo{min-width:0}
+.linfo .lbl{font-size:.74rem;color:#f4d2b0;letter-spacing:.1em}
+.linfo .lch{font-family:var(--kai);font-size:2.3rem;line-height:1.1;font-weight:700}
+.linfo .lzy{font-size:1.05rem;letter-spacing:.12em;margin-left:.3em}
+.linfo .lzy small{font-size:.75rem;letter-spacing:.04em;color:#f4d2b0;margin-left:.4em}
+.linfo .lw{font-size:.88rem;color:#ffe2a8}
+.tchip{display:inline-block;border-radius:999px;padding:0 .6em;font-size:.8rem;font-weight:700;margin-left:.5em;vertical-align:.35em;background:#fff;color:#3a2214}
+.lnext{display:flex;flex-direction:column;align-items:center;font-size:.72rem;color:#f4d2b0;gap:2px}
+.lnext canvas{width:48px;height:48px;display:block}
+.lbtns{display:flex;flex-direction:column;gap:6px}
+.lbtns button{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.4);white-space:nowrap;padding:6px 12px}
+.lbtns button:disabled{opacity:.4;cursor:default}
+.lidle{grid-column:1/-1;margin:0;text-align:center;color:#f4d2b0;font-size:.95rem}
+.qfb{grid-column:1/-1;margin:0;text-align:center;font-weight:700;min-height:1.5em;font-size:.95rem;color:#f4d2b0}
+.qfb.ok{color:#a8ffa8}.qfb.no{color:#ffc0b8}.qfb.word{color:#ffe27a}
+@media (max-width:560px){.launch{grid-template-columns:auto 1fr auto}.lbtns{grid-column:1/-1;flex-direction:row;justify-content:center}.linfo .lch{font-size:1.9rem}}
+
+.tones{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tn{display:flex;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:4px 8px;font-size:.85rem}
+.tn svg{width:30px;height:22px;flex:none}
+.tn b{font-family:var(--kai);font-size:1.1rem}
+.tn i{width:16px;height:16px;border-radius:50%;flex:none;margin-left:auto;font-style:normal}
+.tn small{color:var(--muted);font-size:.72rem}
+@media (max-width:560px){.tones{grid-template-columns:1fr 1fr}}
+
+.under{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:center;font-size:.86rem;color:var(--muted)}
+kbd{font-family:var(--sans);font-size:.78rem;background:var(--paper);border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:0 6px;color:var(--ink)}
+@media (hover:none),(pointer:coarse){.under .keys{display:none}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sync{font-size:.88rem;color:var(--muted);min-height:1.4em;margin:0}
+.sync.ok{color:var(--go)}.sync.bad{color:var(--stop)}.sync.busy{color:var(--sky)}
+
+details.box{background:var(--paper);border:1px solid var(--line);border-radius:10px}
+details.box summary{cursor:pointer;padding:10px 14px;font-weight:700}
+details.box .body{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;white-space:nowrap}
+td.w{font-family:var(--kai);font-size:1.2rem}
+td.n,td.sc{font-variant-numeric:tabular-nums;text-align:right}
+.text p{margin:0;font-family:var(--kai);font-size:1.2rem}
+.text .sp{color:var(--sky);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.hz{display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-family:var(--kai);font-size:1.6rem;line-height:1.2;background:#fff}
+.hz small{font-family:var(--sans);font-size:.7rem;color:var(--muted)}
+.tgroup{display:flex;flex-direction:column;gap:6px}
+.tgroup h3{margin:0;font-size:.95rem;display:flex;align-items:center;gap:6px}
+.tgroup h3 i{width:12px;height:12px;border-radius:50%}
+.hint{font-size:.88rem;color:var(--muted);margin:0}
+.wchips{display:flex;flex-wrap:wrap;gap:6px}
+.wchips span{font-family:var(--kai);font-size:1.15rem;background:#f7efe1;border-radius:8px;padding:0 10px}
+footer{font-size:.78rem;color:var(--muted);line-height:1.8}
+.hub-back{align-self:flex-start;display:inline-block;margin:0 0 2px;font-weight:700;font-size:.95rem;line-height:1.5;color:#14213a;background:#fff;border:2px solid #14213a;border-radius:999px;padding:3px 14px;text-decoration:none}.hub-back:hover,.hub-back:focus-visible{background:#ffe9a3}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="hub-back" href="index.html#menu">← 回第六冊遊戲館</a>
+  <header>
+    <h1>舞獅<span>繡球</span></h1>
+    <p>學華語向前走　第六冊　第五課　新年的風俗・聲調消除</p>
+  </header>
+
+  <section class="who" aria-label="學生資料">
+    <div class="fields">
+      <label class="school" for="f-school">學校<input id="f-school" autocomplete="organization"></label>
+      <label for="f-class">班級<input id="f-class"></label>
+      <label for="f-name">姓名<input id="f-name" autocomplete="name" placeholder="請輸入姓名"></label>
+      <button class="primary start" id="btn-start" type="button">開始遊戲</button>
+    </div>
+    <div class="opts">
+      <label for="o-tts"><input type="checkbox" id="o-tts" checked> 朗讀詞語</label>
+      <label for="o-aim"><input type="checkbox" id="o-aim" checked> 顯示瞄準線</label>
+      <label for="o-sfx"><input type="checkbox" id="o-sfx" checked> 音效</label>
+    </div>
+  </section>
+
+  <div class="screen">
+    <canvas id="cv" width="800" height="600" aria-label="舞獅與繡球軌道"></canvas>
+    <div id="ov"></div>
+    <div id="toast" hidden></div>
+  </div>
+
+  <section class="launch" id="launch" aria-live="polite"></section>
+
+  <div class="tones" id="tones" aria-label="聲調圖例"></div>
+
+  <div class="under">
+    <span class="keys">滑鼠瞄準、點一下發射　<kbd>←</kbd> <kbd>→</kbd> 轉向　<kbd>↑</kbd> 發射　<kbd>↓</kbd> 或右鍵 交換　<kbd>R</kbd> 聽一聽　<kbd>空白鍵</kbd> 暫停</span>
+    <span class="row">
+      <button class="ghost" id="btn-pause" type="button" hidden>暫停</button>
+      <button class="ghost" id="btn-quit" type="button" hidden>結束並送出成績</button>
+    </span>
+  </div>
+  <p class="sync" id="sync"></p>
+
+  <details class="box">
+    <summary>怎麼玩</summary>
+    <div class="body">
+      <p class="hint">一串繡球沿著軌道，從竹籃滾向銅鑼。每顆繡球上都有一個字。舞獅嘴裡也含著一顆繡球，點畫面就會把它射出去。</p>
+      <p class="hint">把繡球射到<b>同聲調</b>的字旁邊（例如「風」是一聲，就射到「杯」、「安」這些一聲的字旁邊），三顆以上同聲調的字連在一起，就會消失。消失以後，前後兩段如果也是同聲調，會自動吸在一起，再消一次，叫做「連鎖」，分數加倍！</p>
+      <p class="hint">射進去的字如果跟旁邊的字剛好組成課本裡的詞語（例如「守」＋「歲」＝守歲），還有額外加分。</p>
+      <p class="hint">點舞獅（或按右鍵、<b>↓</b>）可以把嘴裡的繡球和下一顆交換。舞獅只會含著軌道上還有的聲調，所以一定找得到可以配對的地方。繡球滾進銅鑼，就會熄掉一盞燈籠；燈籠全熄，遊戲就結束。一共九關，越後面繡球越多、越快。打過的關卡會開放，下次可以直接從那一關開始。</p>
+      <p class="hint">初級：繡球有聲調顏色、聲調記號和花紋（一聲橫線、二聲往上斜、三聲 V 字、四聲往下斜，分不清顏色也能看花紋）。中級：繡球都是金色，只看聲調記號。高級：只看字，要自己認得每個字的聲調。越難分數越高。</p>
+    </div>
+  </details>
+
+  <details class="box" id="lb-box">
+    <summary>班級排行榜（讀取試算表）</summary>
+    <div class="body">
+      <p class="hint" id="lb-msg">展開後會從試算表讀取每個人的最高分。</p>
+      <div class="scroll"><table id="lb-table"></table></div>
+    </div>
+  </details>
+
+  <details class="box">
+    <summary>成績上傳</summary>
+    <div class="body">
+      <p class="hint">每次玩完會自動把成績寫進老師的 Google 試算表。沒有網路時成績會先存在這台裝置，連上網後按「補傳待上傳成績」。</p>
+      <div class="row"><button id="btn-test" type="button">測試連線</button><button id="btn-flush" type="button">補傳待上傳成績</button></div>
+    </div>
+  </details>
+
+  <details class="box">
+    <summary>本遊戲用到的字（按聲調分）</summary>
+    <div class="body" id="pool-box"></div>
+  </details>
+  <details class="box" id="text-box">
+    <summary>課文</summary>
+    <div class="body text" id="lesson-text"></div>
+  </details>
+  <details class="box" id="vocab-box">
+    <summary>生詞／短語（<span id="vocab-n"></span>）</summary>
+    <div class="body"><div class="scroll"><table id="vocab-table"></table></div></div>
+  </details>
+
+  <footer>
+    教材依據：僑務委員會《學華語向前走》第六冊（6A）第五課〈新年的風俗〉，用字、課文與生詞取自課本。<br>
+    舞獅、繡球、銅鑼與場地畫面皆為原創。連上網路時，成績會送到老師的 Google 試算表；沒有網路也能玩。
+  </footer>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+"use strict";
+/* 8964習維尼中華民國臺獨　創作者：ㄉㄨˋㄕˋㄅㄧㄣ+Claude AI */
+
+/* ============================================================
+   〇、Google 試算表設定
+   ENDPOINT：貼上 Apps Script「網頁應用程式」網址（結尾是 /exec）。留空＝不上傳。
+   TOKEN：通行碼，必須和 Code-lion-ball.gs 裡的 TOKEN 一字不差；兩邊都留空則不檢查。
+   ============================================================ */
+var ENDPOINT = "";
+var TOKEN = "";
+var GAME_ID = "lion-ball";   /* 第六冊遊戲館：成績寫進共用試算表的「舞獅繡球」工作表 */
+
+var DEFAULT_SCHOOL = "布理斯本亞洲語文學校";
+var DEFAULT_CLASS = "7B";
+
+/* ============================================================
+   一、題庫 ★ 換成別課時，只要改這一區 ★
+   LESSON：課次名稱（會寫進試算表）
+   CHARS ：[字, 注音, 拼音, 例詞]
+           ・聲調由注音自動判斷：沒有記號＝一聲、ˊ＝二聲、ˇ＝三聲、ˋ＝四聲。
+           ・輕聲（˙）的字會自動略過，不放進遊戲。
+           ・多音字請寫課文裡的讀音，例詞也要寫課文裡的詞（例如「挑」寫 ㄊㄧㄠˇ、例詞「挑戰」）。
+           ・朗讀時念的是「例詞」，所以例詞要能讀出正確的聲調。
+           ・四個聲調最好每個都有 5 個字以上。
+   WORDS ：兩個字的詞語。射進去的字和旁邊的字組成這些詞，就有額外加分（兩個字都要在 CHARS 裡）。
+   TEXT、VOCAB：課文與生詞參考區（可以留空 []，就不顯示）。
+   ============================================================ */
+var LESSON = "第六冊 第五課 新年的風俗";
+var CHARS = [
+  ["風","ㄈㄥ","fēng","風俗"],   ["恭","ㄍㄨㄥ","gōng","恭喜"],  ["杯","ㄅㄟ","bēi","杯子"],    ["音","ㄧㄣ","yīn","發音"],
+  ["安","ㄢ","ān","平安"],       ["發","ㄈㄚ","fā","發財"],      ["家","ㄐㄧㄚ","jiā","家人"],  ["新","ㄒㄧㄣ","xīn","新年"],
+  ["說","ㄕㄨㄛ","shuō","說話"],
+  ["俗","ㄙㄨˊ","sú","風俗"],    ["年","ㄋㄧㄢˊ","nián","新年"], ["魚","ㄩˊ","yú","吃魚"],     ["餘","ㄩˊ","yú","年年有餘"],
+  ["財","ㄘㄞˊ","cái","發財"],   ["平","ㄆㄧㄥˊ","píng","平安"], ["除","ㄔㄨˊ","chú","除夕"],   ["時","ㄕˊ","shí","小時候"],
+  ["農","ㄋㄨㄥˊ","nóng","農曆"], ["吉","ㄐㄧˊ","jí","吉利"],
+  ["喜","ㄒㄧˇ","xǐ","恭喜"],    ["有","ㄧㄡˇ","yǒu","有餘"],    ["小","ㄒㄧㄠˇ","xiǎo","小時候"], ["掃","ㄙㄠˇ","sǎo","掃地"],
+  ["守","ㄕㄡˇ","shǒu","守歲"],  ["碗","ㄨㄢˇ","wǎn","碗"],      ["管","ㄍㄨㄢˇ","guǎn","不管"], ["好","ㄏㄠˇ","hǎo","好運"],
+  ["母","ㄇㄨˇ","mǔ","父母"],
+  ["歲","ㄙㄨㄟˋ","suì","守歲"],  ["碎","ㄙㄨㄟˋ","suì","打碎"],  ["罵","ㄇㄚˋ","mà","罵人"],    ["倒","ㄉㄠˋ","dào","倒垃圾"],
+  ["利","ㄌㄧˋ","lì","吉利"],    ["被","ㄅㄟˋ","bèi","被罵"],    ["見","ㄐㄧㄢˋ","jiàn","見面"], ["面","ㄇㄧㄢˋ","miàn","見面"],
+  ["運","ㄩㄣˋ","yùn","好運"],   ["夜","ㄧㄝˋ","yè","年夜飯"],   ["地","ㄉㄧˋ","dì","掃地"],    ["父","ㄈㄨˋ","fù","父母"],
+  ["曆","ㄌㄧˋ","lì","農曆"]
+];
+var WORDS = ["風俗","恭喜","新年","發財","平安","有餘","發音","守歲","掃地","吉利","見面","好運","父母","年夜","農曆","年年","歲歲"];
+var TEXT = [
+  ["老師","上一次請你們回去問問家人或朋友過農曆新年的風俗，現在你們說說看。"],
+  ["華中","新年那一天，大家見面的時候要說「恭喜發財」。"],
+  ["麗安","我們家的年夜飯一定有魚，爸爸說這叫做「年年有餘」。"],
+  ["明真","如果不小心把杯子、碗打破了，要說「歲歲平安」，因為「歲」跟「碎」的發音一樣。"],
+  ["家傑","我爸爸說他小時候為了守歲，除夕那天晚上一定要過了十二點以後才能睡覺。"],
+  ["老師","你們說得太好了！那麼過年有哪些不能做的事呢？"],
+  ["麗安","過年的時候不能掃地，也不能倒垃圾，因為會把一年的好運都掃出去、倒出去。"],
+  ["華中","還有，過年的時候不能說不吉利的話，也不能罵人。"],
+  ["家傑","太好了！那時候不管我做了什麼，都不會被父母罵。"]
+];
+var VOCAB = [
+  {w:"風俗",     z:"ㄈㄥ ㄙㄨˊ",               p:"fēng sú",           e:"custom"},
+  {w:"見面",     z:"ㄐㄧㄢˋ ㄇㄧㄢˋ",            p:"jiàn miàn",         e:"to meet"},
+  {w:"恭喜發財", z:"ㄍㄨㄥ ㄒㄧˇ ㄈㄚ ㄘㄞˊ",      p:"gōng xǐ fā cái",    e:"wishing you prosperity"},
+  {w:"叫做",     z:"ㄐㄧㄠˋ ㄗㄨㄛˋ",            p:"jiào zuò",          e:"to be called"},
+  {w:"年年有餘", z:"ㄋㄧㄢˊ ㄋㄧㄢˊ ㄧㄡˇ ㄩˊ",     p:"nián nián yǒu yú",  e:"may you have more than enough every year"},
+  {w:"杯子",     z:"ㄅㄟ ˙ㄗ",                 p:"bēi zi",            e:"cup"},
+  {w:"碎",       z:"ㄙㄨㄟˋ",                  p:"suì",               e:"to break into pieces"},
+  {w:"歲歲平安", z:"ㄙㄨㄟˋ ㄙㄨㄟˋ ㄆㄧㄥˊ ㄢ",    p:"suì suì píng ān",   e:"peace year after year"},
+  {w:"發音",     z:"ㄈㄚ ㄧㄣ",                 p:"fā yīn",            e:"pronunciation"},
+  {w:"小時候",   z:"ㄒㄧㄠˇ ㄕˊ ˙ㄏㄡ",           p:"xiǎo shí hou",      e:"when (someone) was little"},
+  {w:"守歲",     z:"ㄕㄡˇ ㄙㄨㄟˋ",             p:"shǒu suì",          e:"to stay up late on New Year's Eve"},
+  {w:"倒",       z:"ㄉㄠˋ",                   p:"dào",               e:"to pour out, to take out (trash)"},
+  {w:"垃圾",     z:"ㄌㄜˋ ㄙㄜˋ",               p:"lè sè",             e:"trash, garbage"},
+  {w:"吉利",     z:"ㄐㄧˊ ㄌㄧˋ",               p:"jí lì",             e:"lucky, auspicious"},
+  {w:"罵",       z:"ㄇㄚˋ",                   p:"mà",                e:"to scold"},
+  {w:"不管",     z:"ㄅㄨˋ ㄍㄨㄢˇ",              p:"bù guǎn",           e:"no matter (what)"},
+  {w:"被",       z:"ㄅㄟˋ",                   p:"bèi",               e:"(marks the passive voice) by"},
+  {w:"對不起",   z:"ㄉㄨㄟˋ ˙ㄅㄨ ㄑㄧˇ",          p:"duì bu qǐ",         e:"sorry"}
+];
+
+/* ---------- 由題庫整理出遊戲用的資料（不用改） ---------- */
+function toneOf(z){ if(z.indexOf("˙")>=0) return 0; if(z.indexOf("ˊ")>=0) return 2; if(z.indexOf("ˇ")>=0) return 3; if(z.indexOf("ˋ")>=0) return 4; return 1; }
+var POOL = CHARS.map(function(a){ return {c:a[0], z:a[1], p:a[2]||"", w:a[3]||a[0], t:toneOf(a[1])}; }).filter(function(o){ return o.t>0; });
+var BYT = {1:[],2:[],3:[],4:[]};
+POOL.forEach(function(o){ BYT[o.t].push(o); });
+var TONES = [1,2,3,4].filter(function(t){ return BYT[t].length>0; });
+var WSET = {}; WORDS.forEach(function(w){ WSET[w]=1; });
+var TNAME = {1:"一聲",2:"二聲",3:"三聲",4:"四聲"};
+var TMARK = {1:"ˉ",2:"ˊ",3:"ˇ",4:"ˋ"};
+/* 聲調顏色：選用色弱也分得清的四色（亮黃、天藍、磚紅、深藍），明暗也拉開；一、二聲球上用深色字，三、四聲用白字 */
+var TCOL  = {1:"#FFEE33",2:"#5EC4F5",3:"#C2380A",4:"#0A3F9E"};
+var TDARK = {1:true,2:true};
+var TPTS  = {1:[[0,.2],[1,.2]], 2:[[0,.85],[1,.12]], 3:[[0,.38],[.45,.92],[1,.12]], 4:[[0,.1],[1,.9]]};
+
+var LS = {sc:"lion-school", cl:"lion-class", nm:"lion-name", q:"lion-queue", opt:"lion-opt", diff:"lion-diff", unlock:"lion-unlock", start:"lion-start"};
+function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+function lerp(a,b,t){ return a+(b-a)*t; }
+
+/* ============================================================
+   二、遊戲設定
+   ============================================================ */
+var W=800, H=600, HUDH=40, R=20, D=40, PSTEP=2, RUSH=230, RUSHF=.3, PULL=420, SHOTV=980, STEP=1/60, SAME=.38;
+var DIFFS = {
+  easy:{label:"初級", mult:1,   spd:16, lives:4, q0:34, qs:4, color:true,  mark:true,  zy:true,  note:"繡球有聲調顏色・4 盞燈籠"},
+  mid: {label:"中級", mult:1.5, spd:22, lives:3, q0:42, qs:5, color:false, mark:true,  zy:true,  note:"只看聲調記號・分數 ×1.5"},
+  hard:{label:"高級", mult:2,   spd:28, lives:3, q0:50, qs:6, color:false, mark:false, zy:false, note:"只看字・分數 ×2"}
+};
+/* 九關的軌道（每條都檢查過：軌道不會互相重疊，也不會壓到舞獅） */
+function spiral(cx,cy,r0,r1,th0,turns,ry0,ry1){ var out=[], N=1800, T=turns*Math.PI*2; ry0=ry0||r0; ry1=ry1||r1;
+  for(var k=0;k<=N;k++){ var t=k/N, th=th0+T*t; out.push([cx+Math.cos(th)*lerp(r0,r1,t), cy+Math.sin(th)*lerp(ry0,ry1,t)]); } return out; }
+function roundPoly(P,rad){
+  var out=[P[0].slice()];
+  for(var i=1;i<P.length-1;i++){
+    var a=P[i-1], c=P[i], b=P[i+1];
+    var la=Math.hypot(a[0]-c[0],a[1]-c[1]), lb=Math.hypot(b[0]-c[0],b[1]-c[1]), r=Math.min(rad,la/2,lb/2);
+    var p1=[c[0]+(a[0]-c[0])/la*r, c[1]+(a[1]-c[1])/la*r], p2=[c[0]+(b[0]-c[0])/lb*r, c[1]+(b[1]-c[1])/lb*r];
+    for(var k=0;k<=18;k++){ var t=k/18, mt=1-t; out.push([mt*mt*p1[0]+2*mt*t*c[0]+t*t*p2[0], mt*mt*p1[1]+2*mt*t*c[1]+t*t*p2[1]]); }
+  }
+  out.push(P[P.length-1].slice()); return out;
+}
+/* 彩帶：三排波浪，兩端用半圓接起來 */
+function ribbon(){
+  var out=[], rows=[92,242,392], x0=110, x1=690, A=24, r=75, k, t;
+  rows.forEach(function(y,ri){
+    for(k=0;k<=240;k++){ t=k/240; var x=ri%2?lerp(x1,x0,t):lerp(x0,x1,t); out.push([x,y+A*Math.sin(t*Math.PI*5)]); }
+    if(ri<rows.length-1){ var cx=ri%2?x0:x1, s=ri%2?-1:1;
+      for(k=1;k<60;k++){ var a=-Math.PI/2+Math.PI*k/60; out.push([cx+s*Math.cos(a)*r, y+r+Math.sin(a)*r]); } }
+  });
+  return out;
+}
+/* 如意結：菱形一圈一圈往內收 */
+function diamond(cx,cy){ var P=[]; for(var k=0;k<=6;k++){ var a=Math.PI+k*Math.PI/2, rx=320-k*30, ry=250-k*23; P.push([cx+Math.cos(a)*rx, cy+Math.sin(a)*ry]); } return roundPoly(P,40); }
+var STAGES = [
+  {name:"繞場一圈", lion:[400,322], raw:spiral(400,322,250,110,Math.PI,1.75)},
+  {name:"竹林小徑", lion:[655,322], raw:roundPoly([[70,70],[70,562],[175,562],[175,84],[280,84],[280,562],[385,562],[385,84],[490,84],[490,470]],52)},
+  {name:"長龍蛇行", lion:[400,508], raw:roundPoly([[768,85],[60,85],[60,189],[740,189],[740,293],[60,293],[60,397],[560,397]],52)},
+  {name:"中秋滿月", lion:[400,330], raw:spiral(400,330,350,205,Math.PI,1.6,248,118)},
+  {name:"廟埕方陣", lion:[410,310], raw:roundPoly([[34,80],[720,80],[720,540],[80,540],[80,170],[620,170],[620,450],[200,450],[200,262]],44)},
+  {name:"彩帶飄飄", lion:[400,508], raw:ribbon()},
+  {name:"如意結",   lion:[400,322], raw:diamond(400,322)},
+  {name:"回字長廊", lion:[400,305], raw:roundPoly([[60,72],[60,562],[740,562],[740,140],[620,140],[620,460],[180,460],[180,200],[330,200]],44)},
+  {name:"最後大舞台", lion:[400,322], raw:roundPoly([[60,562],[60,80],[740,80],[740,562],[560,562],[560,420]],50)}
+];
+function makePath(raw){
+  var cum=[0], i;
+  for(i=1;i<raw.length;i++) cum.push(cum[i-1]+Math.hypot(raw[i][0]-raw[i-1][0],raw[i][1]-raw[i-1][1]));
+  var L=cum[cum.length-1], n=Math.ceil(L/PSTEP), xs=new Float32Array(n+1), ys=new Float32Array(n+1), j=0;
+  for(var k=0;k<=n;k++){
+    var s=Math.min(L,k*PSTEP);
+    while(j<cum.length-2 && cum[j+1]<s) j++;
+    var seg=(cum[j+1]-cum[j])||1, f=clamp((s-cum[j])/seg,0,1);
+    xs[k]=lerp(raw[j][0],raw[j+1][0],f); ys[k]=lerp(raw[j][1],raw[j+1][1],f);
+  }
+  return {xs:xs, ys:ys, len:L, n:n};
+}
+var PATHS = STAGES.map(function(s){ return makePath(s.raw); });
+function pathPt(PA,s){ s=clamp(s,0,PA.len); var u=s/PSTEP, i=Math.min(PA.n-1,Math.floor(u)), f=u-i; return {x:lerp(PA.xs[i],PA.xs[i+1],f), y:lerp(PA.ys[i],PA.ys[i+1],f)}; }
+
+/* ============================================================
+   三、畫布與小工具
+   ============================================================ */
+var cv=$("cv"), ctx=cv.getContext("2d"), SC=1, FONTV=0;
+function fitCanvas(){
+  var dpr=window.devicePixelRatio||1, cw=cv.clientWidth||W;
+  var s=clamp(Math.round(cw*dpr/W*4)/4,1,2.5);
+  if(s!==SC || cv.width!==Math.round(W*s)){ SC=s; cv.width=Math.round(W*SC); cv.height=Math.round(H*SC); BCACHE={}; }
+}
+var SANS='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+var KAI='"LXGW WenKai TC","BiauKai","DFKai-SB","KaiTi","STKaiti",serif';
+function rr(g,x,y,w,h,r){ g.beginPath(); w=Math.max(0,w); h=Math.max(0,h); r=Math.max(0,Math.min(r,w/2,h/2)); if(g.roundRect) g.roundRect(x,y,w,h,r); else g.rect(x,y,w,h); }
+function circ(g,x,y,r){ g.beginPath(); g.arc(x,y,Math.max(0,r),0,Math.PI*2); }
+function ell(g,x,y,rx,ry,rot){ g.beginPath(); g.ellipse(x,y,Math.max(0,rx),Math.max(0,ry),rot||0,0,Math.PI*2); }
+function ol(g,w,col){ g.strokeStyle=col||"rgba(60,24,10,.9)"; g.lineWidth=w||1.2; g.lineJoin="round"; g.lineCap="round"; g.stroke(); }
+function lin(g,x0,y0,x1,y1,st){ var q=g.createLinearGradient(x0,y0,x1,y1); st.forEach(function(s){ q.addColorStop(s[0],s[1]); }); return q; }
+function rad(g,x0,y0,r0,x1,y1,r1,st){ var q=g.createRadialGradient(x0,y0,Math.max(0,r0),x1,y1,Math.max(0,r1)); st.forEach(function(s){ q.addColorStop(s[0],s[1]); }); return q; }
+function hx(c){ var n=parseInt(c.slice(1),16); return [n>>16&255,n>>8&255,n&255]; }
+function shade(c,f){ var a=hx(c); return "rgb("+a.map(function(v){ return clamp(Math.round(v*f),0,255); }).join(",")+")"; }
+function rgba(c,al){ var a=hx(c); return "rgba("+a[0]+","+a[1]+","+a[2]+","+al+")"; }
+function mulberry(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function toneLine(g,x,y,w,h,t,col,lw){
+  var p=TPTS[t]; g.strokeStyle=col; g.lineWidth=lw||1.6; g.lineCap="round"; g.lineJoin="round"; g.beginPath();
+  if(t===3){ g.moveTo(x,y+p[0][1]*h); g.quadraticCurveTo(x+w*.42,y+h*1.25,x+w,y+p[2][1]*h); }
+  else p.forEach(function(q,i){ var X=x+q[0]*w, Y=y+q[1]*h; if(i) g.lineTo(X,Y); else g.moveTo(X,Y); });
+  g.stroke();
+}
+
+/* ---------- 繡球 ---------- */
+var BS=2*R+10, BCACHE={};
+function drawBallRaw(g,o,mode){
+  var col=mode.color?TCOL[o.t]:"#e3b553";
+  g.fillStyle="rgba(40,14,4,.28)"; ell(g,2,R*.78,R*.86,R*.3); g.fill();
+  g.fillStyle=rad(g,-R*.35,-R*.42,1,0,0,R,[[0,shade(col,1.5)],[.5,col],[1,shade(col,.55)]]); circ(g,0,0,R); g.fill();
+  g.save(); circ(g,0,0,R); g.clip();
+  if(mode.color){
+    /* 初級的花紋跟著聲調走：一聲橫線、二聲往上斜、三聲先降後升（V）、四聲往下斜。分不清顏色也能看花紋 */
+    g.strokeStyle=TDARK[o.t]?"rgba(40,20,0,.32)":"rgba(255,255,255,.45)"; g.lineWidth=2.6; g.lineCap="round";
+    var k;
+    if(o.t===1) for(k=-R;k<=R;k+=8){ g.beginPath(); g.moveTo(-R,k); g.lineTo(R,k); g.stroke(); }
+    else if(o.t===2) for(k=-2*R;k<=2*R;k+=9){ g.beginPath(); g.moveTo(-R,k+R); g.lineTo(R,k-R); g.stroke(); }
+    else if(o.t===4) for(k=-2*R;k<=2*R;k+=9){ g.beginPath(); g.moveTo(-R,k-R); g.lineTo(R,k+R); g.stroke(); }
+    else for(k=-2*R;k<=R;k+=9){ g.beginPath(); g.moveTo(-R,k); g.lineTo(0,k+R*.8); g.lineTo(R,k); g.stroke(); }
+    g.fillStyle=TDARK[o.t]?"rgba(255,255,255,.5)":"rgba(0,0,0,.18)"; circ(g,0,1,R*.62); g.fill();
+  }else{
+    g.strokeStyle="rgba(255,255,255,.3)"; g.lineWidth=1.3;
+    ell(g,0,0,R,R*.36,.55); g.stroke(); ell(g,0,0,R,R*.36,-.6); g.stroke(); ell(g,0,0,R*.34,R,0); g.stroke();
+    g.fillStyle="rgba(255,248,226,.62)"; circ(g,0,1,R*.7); g.fill();
+  }
+  g.restore();
+  circ(g,0,0,R+1.6); ol(g,1.8,"rgba(255,250,235,.9)");
+  circ(g,0,0,R); ol(g,mode.color?2.2:1.5,"rgba(30,10,2,.9)");
+  g.fillStyle="rgba(255,255,255,.6)"; ell(g,-R*.4,-R*.5,R*.26,R*.14,-.6); g.fill();
+  var light=mode.color && !TDARK[o.t];
+  g.font="bold "+Math.round(R*1.12)+"px "+KAI; g.textAlign="center"; g.textBaseline="middle"; g.lineJoin="round";
+  g.lineWidth=3.2; g.strokeStyle=light?"rgba(40,8,0,.75)":"rgba(255,252,240,.9)"; g.strokeText(o.c,0,1.5);
+  g.fillStyle=light?"#ffffff":"#5a1408"; g.fillText(o.c,0,1.5);
+  if(mode.mark){
+    var bx=R*.74, by=-R*.74;
+    g.fillStyle="#fffdf4"; circ(g,bx,by,7.6); g.fill(); ol(g,1.5,mode.color?"#1a0a02":"#7a4a14");
+    toneLine(g,bx-4.6,by-3.6,9.2,7.2,o.t,mode.color?"#1a0a02":"#5a1408",2);
+  }
+}
+function ballSprite(o,mode){
+  var key=o.c+"|"+o.t+"|"+(mode.color?1:0)+(mode.mark?1:0)+"|"+FONTV;
+  var c=BCACHE[key]; if(c) return c;
+  c=document.createElement("canvas"); c.width=c.height=Math.ceil(BS*SC); var g=c.getContext("2d");
+  g.setTransform(SC,0,0,SC,BS*SC/2,BS*SC/2); drawBallRaw(g,o,mode);
+  BCACHE[key]=c; return c;
+}
+function drawBall(g,o,x,y,mode,s){ s=s||1; g.drawImage(ballSprite(o,mode),x-BS*s/2,y-BS*s/2,BS*s,BS*s); }
+
+/* ---------- 場地（每一關預先畫一張） ---------- */
+var BGS={};
+function tracePath(g,PA,s0,s1){ g.beginPath(); for(var s=s0;s<s1;s+=6){ var p=pathPt(PA,s); if(s===s0) g.moveTo(p.x,p.y); else g.lineTo(p.x,p.y); } var q=pathPt(PA,s1); g.lineTo(q.x,q.y); }
+function getBg(si){
+  var key=si+"|"+SC; if(BGS[key]) return BGS[key];
+  var c=document.createElement("canvas"); c.width=Math.round(W*SC); c.height=Math.round(H*SC);
+  var g=c.getContext("2d"); g.setTransform(SC,0,0,SC,0,0);
+  var rnd=mulberry(si*977+13), x, y, row;
+  /* 廟埕石板地 */
+  g.fillStyle="#9c8462"; g.fillRect(0,0,W,H);
+  for(y=0,row=0;y<H;y+=50,row++) for(x=(row%2)?-40:0;x<W;x+=80){
+    var f=.92+rnd()*.14; g.fillStyle=lin(g,x,y,x,y+48,[[0,shade("#e2d1ae",f*1.04)],[1,shade("#d2bd96",f)]]);
+    rr(g,x+1.5,y+1.5,77,47,4); g.fill();
+    if(rnd()<.35){ g.strokeStyle="rgba(120,90,50,.18)"; g.lineWidth=1; g.beginPath(); var cx=x+10+rnd()*55, cy=y+10+rnd()*28; g.moveTo(cx,cy); g.lineTo(cx+8+rnd()*10,cy+4+rnd()*6); g.lineTo(cx+14+rnd()*10,cy+rnd()*8); g.stroke(); }
+  }
+  g.fillStyle=rad(g,W/2,H/2,40,W/2,H/2,520,[[0,"rgba(255,236,190,.3)"],[1,"rgba(255,236,190,0)"]]); g.fillRect(0,0,W,H);
+  /* 角落的花盆與紅燈籠穗 */
+  var PA=PATHS[si];
+  /* 軌道 */
+  g.lineCap="round"; g.lineJoin="round";
+  g.save(); g.translate(3,5); tracePath(g,PA,0,PA.len); g.strokeStyle="rgba(50,24,8,.35)"; g.lineWidth=2*R+18; g.stroke(); g.restore();
+  tracePath(g,PA,0,PA.len);
+  g.strokeStyle="#7a4a1a"; g.lineWidth=2*R+16; g.stroke();
+  g.strokeStyle="#f0c75a"; g.lineWidth=2*R+12; g.stroke();
+  g.strokeStyle="#3e3832"; g.lineWidth=2*R+7; g.stroke();
+  g.strokeStyle="#24201c"; g.lineWidth=2*R+2; g.stroke();
+  g.setLineDash([3,11]); g.strokeStyle="rgba(255,214,120,.35)"; g.lineWidth=2; g.stroke(); g.setLineDash([]);
+  /* 四周暗角 */
+  g.fillStyle=rad(g,W/2,H/2,260,W/2,H/2,640,[[0,"rgba(0,0,0,0)"],[1,"rgba(40,16,4,.42)"]]); g.fillRect(0,0,W,H);
+  BGS[key]=c; return c;
+}
+/* 起點竹籃 */
+function drawBasket(g,x,y,t){
+  g.fillStyle="rgba(40,16,4,.35)"; ell(g,x+3,y+5,31,26); g.fill();
+  g.fillStyle=rad(g,x-8,y-8,2,x,y,31,[[0,"#e8c07a"],[1,"#8a5a24"]]); circ(g,x,y,30); g.fill(); ol(g,1.6,"#4a2a0c");
+  g.save(); circ(g,x,y,29); g.clip(); g.strokeStyle="rgba(90,54,16,.55)"; g.lineWidth=2;
+  for(var k=-30;k<=30;k+=7){ g.beginPath(); g.moveTo(x+k,y-30); g.lineTo(x+k+18,y+30); g.stroke(); g.beginPath(); g.moveTo(x+k,y-30); g.lineTo(x+k-18,y+30); g.stroke(); }
+  g.restore();
+  g.fillStyle="#3a1a08"; circ(g,x,y,19); g.fill();
+  g.strokeStyle="#c8903a"; g.lineWidth=4; circ(g,x,y,21); g.stroke();
+  [[-7,-5,TCOL[3]],[6,-6,TCOL[2]],[0,7,TCOL[1]]].forEach(function(b){ g.fillStyle=rad(g,x+b[0]-2,y+b[1]-2,0,x+b[0],y+b[1],6,[[0,"#fff"],[.3,b[2]],[1,shade(b[2],.5)]]); circ(g,x+b[0],y+b[1],5.5); g.fill(); });
+}
+/* 終點銅鑼 */
+function drawGong(g,x,y,dg,t){
+  if(dg>0){ var a=dg*(.55+.45*Math.sin(t*9)); g.fillStyle=rad(g,x,y,10,x,y,80,[[0,"rgba(255,60,40,"+(.6*a)+")"],[1,"rgba(255,60,40,0)"]]); circ(g,x,y,80); g.fill(); }
+  g.fillStyle="rgba(40,16,4,.4)"; ell(g,x+3,y+5,35,30); g.fill();
+  g.fillStyle=rad(g,x-10,y-12,2,x,y,36,[[0,"#fff0b0"],[.45,"#e0a840"],[1,"#7a4a10"]]); circ(g,x,y,34); g.fill(); ol(g,1.8,"#4a2a06");
+  g.strokeStyle="rgba(110,64,12,.55)"; g.lineWidth=1.4; [29,24].forEach(function(r){ circ(g,x,y,r); g.stroke(); });
+  g.fillStyle=rad(g,x,y,2,x,y,19,[[0,"#000"],[.7,"#1a0a02"],[1,"#5a3006"]]); circ(g,x,y,19); g.fill();
+  g.fillStyle="rgba(255,250,220,.55)"; ell(g,x-14,y-16,8,4,-.7); g.fill();
+  g.fillStyle="#c8323a"; rr(g,x-14,y-44,28,12,4); g.fill(); ol(g,1,"#6a1010");
+  g.fillStyle="#ffe27a"; g.font="bold 10px "+KAI; g.textAlign="center"; g.textBaseline="middle"; g.fillText("銅鑼",x,y-37.5);
+}
+
+/* ---------- 舞獅（俯視，臉朝 +x 方向） ---------- */
+function drawLion(g,t,rec,blink){
+  g.translate(-rec*7,0);
+  g.fillStyle="rgba(40,12,4,.32)"; ell(g,-14,8,74,50); g.fill();
+  /* 身上的披布 */
+  var wv=Math.sin(t*3)*3;
+  g.fillStyle=lin(g,-86,0,-18,0,[[0,"#8e1a1a"],[.6,"#d8332d"],[1,"#e8463a"]]);
+  g.beginPath(); g.moveTo(-18,-38); g.quadraticCurveTo(-66,-48,-84,-12+wv); g.quadraticCurveTo(-90,0,-84,12+wv); g.quadraticCurveTo(-66,48,-18,38); g.closePath(); g.fill(); ol(g,1.5,"#5a0e0a");
+  g.strokeStyle="#f4c84a"; g.lineWidth=3; g.beginPath(); g.moveTo(-30,-36); g.quadraticCurveTo(-70,-30,-78,0+wv*.5); g.quadraticCurveTo(-70,30,-30,36); g.stroke();
+  g.fillStyle="#f4c84a"; [[-46,0],[-62,-14],[-62,14]].forEach(function(p){ circ(g,p[0],p[1]+wv*.4,4); g.fill(); });
+  for(var k=0;k<9;k++){ var u=k/8, px=lerp(-24,-82,u), py=lerp(-38,-12,u); g.fillStyle="#fff8ec"; circ(g,px,py+wv*u,4.6); g.fill(); circ(g,px,-py+wv*u,4.6); g.fill(); }
+  /* 鬃毛 */
+  for(k=0;k<26;k++){ var a=k/26*Math.PI*2; if(Math.cos(a)>.8) continue;
+    var rr2=45+Math.sin(k*1.7+t*4)*1.6, x=Math.cos(a)*rr2, y=Math.sin(a)*rr2;
+    g.fillStyle=k%2?"#fff6e6":"#f6c44a"; circ(g,x,y,10.5); g.fill(); ol(g,1,"rgba(120,70,20,.55)"); }
+  /* 耳朵 */
+  [-1,1].forEach(function(s){ var ew=Math.sin(t*5+s)*.12;
+    g.save(); g.translate(-12,s*34); g.rotate(s*(.35+ew));
+    g.fillStyle=lin(g,0,-10,0,10,[[0,"#ffe08a"],[1,"#c8901a"]]); g.beginPath(); g.moveTo(-10,0); g.quadraticCurveTo(0,s*18,12,s*4); g.quadraticCurveTo(2,-s*4,-10,0); g.closePath(); g.fill(); ol(g,1.2,"#6a4408");
+    g.fillStyle="#ff8aa8"; g.beginPath(); g.moveTo(-5,0); g.quadraticCurveTo(1,s*10,7,s*3); g.closePath(); g.fill();
+    g.restore(); });
+  /* 頭 */
+  g.fillStyle=rad(g,-8,-12,4,2,0,42,[[0,"#ff8a62"],[.55,"#e0302a"],[1,"#9a1414"]]); ell(g,2,0,39,35); g.fill(); ol(g,1.8,"#5a0a08");
+  g.strokeStyle="#ffd54a"; g.lineWidth=2.6; g.lineCap="round";
+  g.beginPath(); g.arc(-10,0,22,-1.15,1.15); g.stroke(); g.beginPath(); g.arc(-10,0,15,-1,1); g.stroke();
+  g.fillStyle="#2f9e5b"; [-1,1].forEach(function(s){ g.beginPath(); g.ellipse(-18,s*18,7,4,s*.6,0,Math.PI*2); g.fill(); });
+  /* 角與額頭的鏡子 */
+  g.fillStyle=rad(g,-26,-2,1,-24,0,8,[[0,"#fff6c0"],[1,"#c8901a"]]); circ(g,-24,0,6.5); g.fill(); ol(g,1.1,"#6a4408");
+  g.fillStyle=rad(g,-8,-3,1,-6,0,9,[[0,"#ffffff"],[.6,"#cfd8e2"],[1,"#7a8898"]]); circ(g,-6,0,8); g.fill(); ol(g,1.4,"#c8901a");
+  /* 眉毛與眼睛 */
+  [-1,1].forEach(function(s){
+    g.fillStyle="#2f9e5b"; g.beginPath(); g.ellipse(9,s*26,12,5,s*.25,0,Math.PI*2); g.fill(); ol(g,1,"#1a5a30");
+    for(var m=0;m<4;m++){ g.fillStyle="#fff"; circ(g,2+m*5,s*(29+Math.sin(m)*1.5),2.2); g.fill(); }
+    g.fillStyle="#ffffff"; ell(g,14,s*15,10,8.5,s*.2); g.fill(); ol(g,1.4,"#3a0a06");
+    if(blink){ g.fillStyle="#e0302a"; ell(g,14,s*15,10.4,8.9,s*.2); g.fill(); ol(g,1.4,"#3a0a06"); g.strokeStyle="#3a0a06"; g.lineWidth=1.6; g.beginPath(); g.moveTo(5,s*15); g.quadraticCurveTo(14,s*19,23,s*15); g.stroke(); }
+    else { g.fillStyle="#1a0a04"; circ(g,17.5,s*14.5,5); g.fill(); g.fillStyle="#fff"; circ(g,19,s*13,1.8); g.fill(); }
+  });
+  /* 鼻子與嘴巴 */
+  g.fillStyle="#5a0a0a"; ell(g,40,0,11,16); g.fill();
+  g.fillStyle="#fff"; for(var tt=-1;tt<=1;tt+=2){ for(var m2=0;m2<3;m2++){ g.beginPath(); var ty=tt*(12-m2*7); g.moveTo(34+m2*1.5,ty); g.lineTo(38+m2*1.5,ty-tt*3); g.lineTo(31+m2*1.5,ty-tt*4); g.closePath(); g.fill(); } }
+  g.strokeStyle="#ffd54a"; g.lineWidth=3.4; g.beginPath(); g.arc(36,0,15,-1.5,-.35); g.stroke(); g.beginPath(); g.arc(36,0,15,.35,1.5); g.stroke();
+  g.fillStyle=rad(g,26,-3,1,28,0,9,[[0,"#fff2b0"],[.5,"#f0b030"],[1,"#a8640c"]]); ell(g,27,0,8,9.5); g.fill(); ol(g,1.3,"#6a3a06");
+  g.fillStyle="#6a2a06"; ell(g,30,-3.5,1.8,1.4); g.fill(); ell(g,30,3.5,1.8,1.4); g.fill();
+  /* 鬍子 */
+  [-1,1].forEach(function(s){ g.fillStyle="#fff8ec"; for(var m3=0;m3<3;m3++){ circ(g,30-m3*4,s*(24+m3*2),3.6); g.fill(); } });
+}
+function mouthPos(L,aim){ return {x:L[0]+Math.cos(aim)*44, y:L[1]+Math.sin(aim)*44}; }
+
+/* ============================================================
+   四、遊戲狀態
+   ============================================================ */
+var G=null, state="title", paused=false, clock=0, FXL=[], DEMO=[], demoCur=null, demoAim=0;
+var diffKey=lsGet(LS.diff,"mid"); if(!DIFFS[diffKey]) diffKey="mid";
+/* 選關：這台裝置打過的關卡會開放，可以從開放的關卡開始玩 */
+function unlocked(){ return clamp(parseInt(lsGet(LS.unlock,"1"),10)||1,1,STAGES.length); }
+var startSel=clamp(parseInt(lsGet(LS.start,"0"),10)||0,0,STAGES.length-1); if(startSel>=unlocked()) startSel=0;
+
+function mkBall(t,avoid){
+  var list=BYT[t], o=pick(list);
+  if(avoid && list.length>1 && o.c===avoid){ var l2=list.filter(function(x){ return x.c!==avoid; }); o=pick(l2); }
+  return {c:o.c, t:o.t, z:o.z, p:o.p, w:o.w, s:0, ds:0, x:-99, y:-99, fly:null};
+}
+/* 軌道上新球的聲調：有機會和前一顆一樣，但不會一出來就三顆同聲調 */
+function chainTone(arr){
+  var a=arr[0], b=arr[1];
+  if(a && Math.random()<SAME && !(b && b.t===a.t && arr[1].s-a.s<=D+1)) return a.t;
+  var opts=TONES.filter(function(t){ return !a || t!==a.t; });
+  return pick(opts.length?opts:TONES);
+}
+function presentTones(){ var has={}, n=0; if(G) G.balls.forEach(function(b){ if(!has[b.t]){ has[b.t]=1; n++; } }); return n?has:null; }
+function newShot(avoid){
+  var has=presentTones(), list=TONES.filter(function(t){ return !has || has[t]; });
+  return mkBall(pick(list), avoid);
+}
+function newGame(){
+  var D0=DIFFS[diffKey];
+  G={D:D0, diff:diffKey, lives:D0.lives, stage:0, score:0, right:0, total:0, shots:0, misses:0, wrong:[], streak:0, best:0,
+    cleared:0, maxChain:1, chainLvl:1, words:0, wordList:[], stagesDone:0, seconds:0, bonus:0, start:startSel,
+    balls:[], proj:null, pend:[], toSpawn:0, quota:0, rush:true, v:0, phase:"intro", timer:0, banner:null, bq:[],
+    aim:-Math.PI/2, recoil:0, cur:null, nxt:null, dangerT:0, keys:{},
+    id:Date.now().toString(36)+Math.random().toString(36).slice(2,7), sent:false, reason:"",
+    school:$("f-school").value.trim(), cls:$("f-class").value.trim(), name:$("f-name").value.trim()};
+  FXL=[]; state="play"; paused=false; hideOv(); setSync(""); setFb("");
+  $("btn-quit").hidden=false; $("btn-pause").hidden=false; $("btn-pause").textContent="暫停";
+  startStage(startSel,false);
+}
+function startStage(si,retry){
+  var S=STAGES[si];
+  G.stage=si; G.balls=[]; G.proj=null; G.pend=[]; G.toSpawn=G.quota=G.D.q0+G.D.qs*si; G.rush=true;
+  G.v=G.D.spd*(1+.06*si); G.phase="intro"; G.timer=2.2; G.recoil=0; G.chainLvl=1;
+  G.aim=Math.atan2(H/2-S.lion[1],W/2-S.lion[0]); if(Math.abs(S.lion[1]-H/2)<60 && Math.abs(S.lion[0]-W/2)<60) G.aim=-Math.PI/2;
+  G.cur=newShot(); G.nxt=newShot(G.cur.c);
+  banner(retry?"再挑戰第 "+(si+1)+" 關":"第 "+(si+1)+" 關　"+S.name, retry?"燈籠還剩 "+G.lives+" 盞，加油！":(si===0?"把繡球射到同聲調的字旁邊":(si===STAGES.length-1?"最後一關！":"繡球越來越快了")), 2.2);
+  sGong(.5); refreshPanel(true);
+}
+function banner(t,sub,dur){
+  var b={t:t, sub:sub||"", life:dur||2.4, max:dur||2.4};
+  if(G.banner && G.banner.life>.4) G.bq.push(b); else G.banner=b;
+}
+
+/* ---------- 軌道上的繡球 ---------- */
+function contact(a,b){ return b.s-a.s<=D+1; }
+function pushChain(){ var B=G.balls; for(var i=1;i<B.length;i++) if(B[i].s<B[i-1].s+D) B[i].s=B[i-1].s+D; }
+function headFrac(){ var B=G.balls; return B.length?B[B.length-1].s/PATHS[G.stage].len:0; }
+function chainStep(dt){
+  var B=G.balls, PA=PATHS[G.stage], i;
+  if(G.toSpawn>0){
+    if(!B.length){ var f0=mkBall(chainTone([])); B.push(f0); G.toSpawn--; }
+    while(G.toSpawn>0 && B[0].s>=0){ var nb=mkBall(chainTone(B), B[0].c); nb.s=nb.ds=B[0].s-D; B.unshift(nb); G.toSpawn--; }
+  }
+  if(!B.length) return;
+  var fr=headFrac();
+  if(G.rush && (fr>=RUSHF || G.toSpawn===0)) G.rush=false;
+  var v=G.rush?RUSH:G.v*(fr>.82?.55:1);
+  B[0].s+=v*dt;
+  pushChain();
+  /* 前後兩段同聲調：前面那一段會被吸回來 */
+  var junc=[];
+  for(i=1;i<B.length;i++){
+    var a=B[i-1], b=B[i];
+    if(b.s-a.s>D+.5 && a.t===b.t){
+      var j=i; while(j+1<B.length && contact(B[j],B[j+1])) j++;
+      var mv=PULL*dt;
+      if(b.s-mv<=a.s+D){ mv=b.s-(a.s+D); junc.push(b); }
+      for(var k=i;k<=j;k++) B[k].s-=mv;
+      i=j;
+    }
+  }
+  junc.forEach(function(b){ var idx=G.balls.indexOf(b); if(idx>=0){ G.chainLvl++; if(!matchAt(idx)) G.chainLvl=Math.max(1,G.chainLvl-1); else sThunk(); } });
+  B=G.balls;
+  if(B.length && B[B.length-1].s>=PA.len) startLose();
+}
+function matchAt(idx){
+  var B=G.balls, t=B[idx].t, L=idx, Rr=idx;
+  while(L>0 && contact(B[L-1],B[L]) && B[L-1].t===t) L--;
+  while(Rr<B.length-1 && contact(B[Rr],B[Rr+1]) && B[Rr+1].t===t) Rr++;
+  var n=Rr-L+1; if(n<3) return 0;
+  var gone=B.splice(L,n), lv=G.chainLvl, pts=Math.round(n*10*lv*G.D.mult);
+  G.score+=pts; G.cleared+=n; G.maxChain=Math.max(G.maxChain,lv);
+  var mx=0, my=0;
+  gone.forEach(function(b){ popFx(b.x,b.y,b.t); mx+=b.x; my+=b.y; });
+  mx/=n; my/=n;
+  fxText("＋"+pts,mx,my-14,"#ffffff",22);
+  if(lv>1){ fxText("連鎖 ×"+lv+"！",mx,my-42,"#ffe27a",26); setFb("連鎖 ×"+lv+"！一次消掉 "+n+" 顆。","word"); }
+  sPop(n,lv);
+  return n;
+}
+/* 發射的繡球 */
+function shoot(){
+  if(!G||state!=="play"||paused||G.phase!=="run"||G.proj) return;
+  var L=STAGES[G.stage].lion, m=mouthPos(L,G.aim);
+  G.proj={x:m.x, y:m.y, vx:Math.cos(G.aim)*SHOTV, vy:Math.sin(G.aim)*SHOTV, o:G.cur};
+  G.cur=G.nxt; G.nxt=newShot(G.cur.c); G.recoil=1; G.shots++;
+  sShoot(); refreshPanel(true);
+}
+function swapBall(){
+  if(!G||state!=="play"||paused||G.phase!=="run") return;
+  var t=G.cur; G.cur=G.nxt; G.nxt=t; sSwap(); refreshPanel(true);
+}
+function projStep(dt){
+  var p=G.proj; if(!p) return;
+  var B=G.balls;
+  for(var k=0;k<4;k++){
+    p.x+=p.vx*dt/4; p.y+=p.vy*dt/4;
+    var hit=-1, bd=(D-5)*(D-5);
+    for(var i=0;i<B.length;i++){ var b=B[i]; if(b.ds<R*.6) continue; var dx=b.x-p.x, dy=b.y-p.y, d2=dx*dx+dy*dy; if(d2<bd){ bd=d2; hit=i; } }
+    if(hit>=0){ insertBall(hit,p); G.proj=null; return; }
+    if(p.x<-30||p.x>W+30||p.y<-30||p.y>H+30){ G.proj=null; G.misses++; setFb("沒有打到軌道上的繡球，再瞄準一次！","no"); return; }
+  }
+}
+function insertBall(hi,p){
+  var B=G.balls, h=B[hi], PA=PATHS[G.stage];
+  var a=pathPt(PA,h.s+R), b=pathPt(PA,h.s-R);
+  var after=Math.hypot(p.x-a.x,p.y-a.y)<Math.hypot(p.x-b.x,p.y-b.y);
+  if(h.s-R<0) after=true;
+  var o=p.o, nb={c:o.c, t:o.t, z:o.z, p:o.p, w:o.w, s:after?h.s+D:h.s, ds:0, x:p.x, y:p.y, fly:{x:p.x,y:p.y,t:0}};
+  nb.ds=nb.s;
+  B.splice(after?hi+1:hi,0,nb);
+  pushChain(); G.pend.push(nb); sThunk();
+}
+function findWord(a,b){ if(!a||!b) return ""; if(WSET[a.c+b.c]) return a.c+b.c; if(WSET[b.c+a.c]) return b.c+a.c; return ""; }
+/* 繡球落定以後判斷：放在同聲調的字旁邊才算答對 */
+function evaluate(nb){
+  var B=G.balls, idx=B.indexOf(nb); if(idx<0) return;
+  G.chainLvl=1; G.total++;
+  var prev=(idx>0 && contact(B[idx-1],nb))?B[idx-1]:null, next=(idx<B.length-1 && contact(nb,B[idx+1]))?B[idx+1]:null;
+  var same=(prev&&prev.t===nb.t)||(next&&next.t===nb.t), mult=G.D.mult;
+  var w=findWord(prev,nb)||findWord(nb,next), wmsg="";
+  if(w){ var wb=Math.round(50*mult); G.score+=wb; G.words++; G.wordList.push(w); fxText("組成「"+w+"」＋"+wb,nb.x,nb.y-48,"#ffe27a",22); wmsg="組成詞語「"+w+"」＋"+wb+"！"; sWord(); speak(w); }
+  var n=matchAt(idx);
+  if(same){
+    G.right++; G.streak++; G.best=Math.max(G.best,G.streak);
+    var msg=n?"答對了！「"+nb.c+"」是"+TNAME[nb.t]+"，消掉 "+n+" 顆。":"答對了！「"+nb.c+"」是"+TNAME[nb.t]+"，再多一顆同聲調就會消失。";
+    if(G.streak%5===0){ var sb=Math.round(50*mult); G.score+=sb; msg+="　連續配對 "+G.streak+" 次，＋"+sb+"！"; }
+    setFb(wmsg?wmsg+"　"+msg:msg, wmsg?"word":"ok");
+    if(!n) sRight();
+  }else{
+    G.streak=0;
+    var nbs=[prev,next].filter(Boolean);
+    G.wrong.push({c:nb.c, t:nb.t, z:nb.z, nb:nbs.map(function(x){ return {c:x.c,t:x.t}; })});
+    fxText("✘",nb.x,nb.y-30,"#ff6a5a",26);
+    setFb((wmsg?wmsg+"　":"")+"「"+nb.c+"」是"+TNAME[nb.t]+"，旁邊的"+nbs.map(function(x){ return "「"+x.c+"」是"+TNAME[x.t]; }).join("、")+"。要放在"+TNAME[nb.t]+"的字旁邊喔！", "no");
+    sWrong();
+  }
+}
+function checkShooter(){
+  var has=presentTones(); if(!has) return;
+  var ch=false;
+  if(!has[G.cur.t]){ G.cur=newShot(G.nxt.c); ch=true; }
+  if(!has[G.nxt.t]){ G.nxt=newShot(G.cur.c); ch=true; }
+  if(ch) refreshPanel(true);
+}
+function startLose(){
+  G.phase="lose"; G.timer=0; G.proj=null; G.pend=[]; G.lives=Math.max(0,G.lives-1); G.streak=0;
+  G.banner=null; G.bq=[];
+  banner("繡球滾進銅鑼了！", G.lives>0?"燈籠熄了一盞，再試一次這一關":"燈籠全都熄了", 2.4);
+  sGong(1); sLose(); refreshPanel(true);
+}
+function stageClear(){
+  var b=Math.round(400*G.D.mult*(1+.1*G.stage));
+  G.phase="clear"; G.timer=3.2; G.score+=b; G.stagesDone++; G.proj=null;
+  if(G.stage+2>unlocked()) lsSet(LS.unlock,String(Math.min(STAGES.length,G.stage+2)));
+  banner("第 "+(G.stage+1)+" 關過關！", "＋"+b+" 分", 3); sClear();
+  var L=STAGES[G.stage].lion; for(var k=0;k<6;k++) setTimeout(function(){ if(G) popFx(L[0]+(Math.random()-.5)*400,L[1]+(Math.random()-.5)*300,pick(TONES)); },k*260);
+  refreshPanel(true);
+}
+
+function step(dt){
+  if(paused) return;
+  clock+=dt;
+  if(state==="title") demoStep(dt);
+  else if(state==="play") updateGame(dt);
+  updateFx(dt);
+}
+function updateGame(dt){
+  var i, b, PA=PATHS[G.stage];
+  if(G.banner){ G.banner.life-=dt; if(G.banner.life<=0) G.banner=G.bq.length?G.bq.shift():null; }
+  G.recoil=Math.max(0,G.recoil-dt*5);
+  if(G.keys.left) G.aim-=2.6*dt; if(G.keys.right) G.aim+=2.6*dt;
+  if(G.phase==="intro"){ G.timer-=dt; if(G.timer<=0) G.phase="run"; }
+  else if(G.phase==="run"){
+    G.seconds+=dt;
+    chainStep(dt);
+    if(G.phase==="run"){ projStep(dt); checkShooter(); }
+    var dg=danger();
+    if(dg>.4){ G.dangerT-=dt; if(G.dangerT<=0){ G.dangerT=1.1-dg*.5; sBeat(); } }
+    if(G.phase==="run" && G.toSpawn===0 && !G.balls.length && !G.proj && !G.pend.length) stageClear();
+  }
+  else if(G.phase==="lose"){
+    G.balls.forEach(function(b){ b.s+=640*dt; b.ds=b.s; });
+    G.balls=G.balls.filter(function(b){ return b.s<PA.len+R*.5; });
+    if(!G.balls.length){ G.timer+=dt; if(G.timer>1.2){ if(G.lives<=0){ endGame("燈籠全熄了"); return; } startStage(G.stage,true); } }
+  }
+  else if(G.phase==="clear"){ G.timer-=dt; if(G.timer<=0){ if(G.stage>=STAGES.length-1){ endGame("完成"); return; } startStage(G.stage+1,false); } }
+  /* 畫面上的位置（平滑移動） */
+  for(i=0;i<G.balls.length;i++){
+    b=G.balls[i]; b.ds+=(b.s-b.ds)*Math.min(1,dt*20);
+    var p=pathPt(PA,b.ds);
+    if(b.fly){ b.fly.t+=dt; var e=Math.min(1,b.fly.t/.12); b.x=lerp(b.fly.x,p.x,e); b.y=lerp(b.fly.y,p.y,e); if(e>=1) b.fly=null; }
+    else { b.x=p.x; b.y=p.y; }
+  }
+  if(G.phase==="run"){
+    for(i=G.pend.length-1;i>=0;i--){ b=G.pend[i];
+      if(G.balls.indexOf(b)<0){ G.pend.splice(i,1); G.total++; G.right++; continue; }  /* 還沒落定就被連鎖消掉：算放對 */
+      if(!b.fly){ G.pend.splice(i,1); evaluate(b); } }
+  }
+  refreshPanel();
+}
+function danger(){ if(!G||G.phase!=="run") return 0; return clamp((headFrac()-.72)/.2,0,1); }
+
+/* 開始畫面的展示 */
+function initDemo(){
+  DEMO=[]; var PA=PATHS[0];
+  for(var s=PA.len*.42;s>=0;s-=D){ var b=mkBall(chainTone(DEMO.slice().reverse())); b.s=b.ds=s; DEMO.push(b); }
+  DEMO.reverse(); demoCur=mkBall(pick(TONES));
+}
+function demoStep(dt){
+  var PA=PATHS[0], i;
+  if(!DEMO.length || DEMO[0].s>=0){ var nb=mkBall(chainTone(DEMO)); nb.s=DEMO.length?DEMO[0].s-D:0; DEMO.unshift(nb); }
+  for(i=0;i<DEMO.length;i++){ var b=DEMO[i]; b.s+=22*dt; b.ds=b.s; var p=pathPt(PA,b.s); b.x=p.x; b.y=p.y; }
+  while(DEMO.length && DEMO[DEMO.length-1].s>PA.len*.5){ var h=DEMO.pop(); popFx(h.x,h.y,h.t); demoCur=mkBall(pick(TONES)); }
+  demoAim+=dt*.7;
+}
+
+/* ---------- 特效 ---------- */
+function popFx(x,y,t){
+  var col=TCOL[t]||"#ffd34d";
+  for(var i=0;i<10;i++){ var a=Math.random()*Math.PI*2, s=60+Math.random()*120; FXL.push({k:"dot",x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,col:col,life:.6,max:.6,r:3+Math.random()*3}); }
+  FXL.push({k:"ring",x:x,y:y,col:col,life:.35,max:.35});
+}
+function fxText(t,x,y,col,size){ FXL.push({k:"txt",t:t,x:clamp(x,80,W-80),y:clamp(y,HUDH+20,H-20),col:col,size:size||22,life:1.3,max:1.3}); }
+function updateFx(dt){
+  for(var i=FXL.length-1;i>=0;i--){ var f=FXL[i]; f.life-=dt; if(f.life<=0){ FXL.splice(i,1); continue; }
+    if(f.k==="txt") f.y-=32*dt; else if(f.k==="dot"){ f.x+=f.vx*dt; f.y+=f.vy*dt; f.vx*=.93; f.vy*=.93; } }
+}
+function drawFx(g,kind){
+  FXL.forEach(function(f){
+    if((kind==="txt")!==(f.k==="txt")) return;
+    var a=clamp(f.life/f.max*1.5,0,1); g.globalAlpha=a;
+    if(f.k==="dot"){ g.fillStyle=rad(g,f.x,f.y,0,f.x,f.y,f.r+2,[[0,"#ffffff"],[.4,f.col],[1,rgba(f.col,0)]]); circ(g,f.x,f.y,f.r+2); g.fill(); }
+    else if(f.k==="ring"){ var p=1-f.life/f.max; g.strokeStyle=f.col; g.lineWidth=4*(1-p)+1; circ(g,f.x,f.y,R+p*22); g.stroke(); }
+    else if(f.k==="txt"){ g.font="bold "+f.size+"px "+SANS; g.textAlign="center"; g.textBaseline="middle"; g.lineJoin="round";
+      g.lineWidth=5; g.strokeStyle="rgba(50,20,6,.85)"; g.strokeText(f.t,f.x,f.y); g.fillStyle=f.col; g.fillText(f.t,f.x,f.y); }
+    g.globalAlpha=1;
+  });
+}
+
+/* ============================================================
+   五、畫面
+   ============================================================ */
+function aimInfo(L,aim){
+  var m=mouthPos(L,aim), dx=Math.cos(aim), dy=Math.sin(aim), x=m.x, y=m.y, B=G.balls, lim=(D-5)*(D-5);
+  for(var d=0; d<1200; d+=6){
+    x+=dx*6; y+=dy*6;
+    if(x<0||x>W||y<HUDH||y>H) return {x0:m.x,y0:m.y,x:x,y:y,ball:null};
+    for(var i=0;i<B.length;i++){ var b=B[i]; if(b.ds<R*.6) continue; var ex=b.x-x, ey=b.y-y; if(ex*ex+ey*ey<lim) return {x0:m.x,y0:m.y,x:x,y:y,ball:b}; }
+  }
+  return {x0:m.x,y0:m.y,x:x,y:y,ball:null};
+}
+function render(){
+  fitCanvas();
+  ctx.setTransform(SC,0,0,SC,0,0);
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
+  var play=G&&state!=="title", si=play?G.stage:0, PA=PATHS[si], S=STAGES[si], mode=play?G.D:DIFFS.easy;
+  var balls=play?G.balls:DEMO, dg=play?danger():0, i;
+  ctx.drawImage(getBg(si),0,0,W,H);
+  if(dg>0){ ctx.save(); ctx.lineCap="round"; tracePath(ctx,PA,PA.len*.78,PA.len); ctx.strokeStyle="rgba(255,40,30,"+(dg*(.25+.2*Math.sin(clock*9)))+")"; ctx.lineWidth=2*R+12; ctx.stroke(); ctx.restore(); }
+  /* 舞獅先畫，軌道上的繡球蓋在披布上面，字才不會被擋住 */
+  var aim=play?G.aim:demoAim;
+  var L=S.lion, cur=play?G.cur:demoCur, nxt=play?G.nxt:null, rec=play?G.recoil:0, blink=(clock%3.6)<.14;
+  ctx.save(); ctx.translate(L[0],L[1]+Math.sin(clock*2.2)*1.5); ctx.rotate(aim); drawLion(ctx,clock,rec,blink); ctx.restore();
+  for(i=0;i<balls.length;i++){ var b=balls[i]; if(b.ds<-R*.2 && !b.fly) continue; drawBall(ctx,b,b.x,b.y,mode); }
+  var s0=pathPt(PA,0), s1=pathPt(PA,PA.len);
+  drawBasket(ctx,s0.x,s0.y,clock);
+  drawGong(ctx,s1.x,s1.y,dg,clock);
+  drawFx(ctx,"dot");
+  /* 瞄準線 */
+  if(play && state==="play" && G.phase==="run" && !paused && $("o-aim").checked){
+    var ai=aimInfo(S.lion,aim);
+    ctx.save(); ctx.setLineDash([5,9]); ctx.lineDashOffset=-clock*40; ctx.strokeStyle="rgba(255,255,255,.7)"; ctx.lineWidth=2.4;
+    ctx.beginPath(); ctx.moveTo(ai.x0,ai.y0); ctx.lineTo(ai.x,ai.y); ctx.stroke(); ctx.restore();
+    if(ai.ball){ ctx.strokeStyle="rgba(255,255,255,"+(.6+.3*Math.sin(clock*8))+")"; ctx.lineWidth=3; circ(ctx,ai.ball.x,ai.ball.y,R+4); ctx.stroke(); }
+  }
+  if(play && G.proj) drawBall(ctx,G.proj.o,G.proj.x,G.proj.y,mode);
+  /* 舞獅身上的球 */
+  if(nxt){ var bx=L[0]-Math.cos(aim)*50, by=L[1]-Math.sin(aim)*50; drawBall(ctx,nxt,bx,by,mode,.62); }
+  if(cur && !(play && (G.phase==="lose"||G.phase==="clear"))){ var mp=mouthPos(L,aim); drawBall(ctx,cur,mp.x-Math.cos(aim)*rec*7,mp.y-Math.sin(aim)*rec*7,mode); }
+  drawFx(ctx,"txt");
+  if(play) drawHUD();
+}
+function lanternIcon(g,x,y,on){
+  if(on){ g.fillStyle=rad(g,x,y,1,x,y,15,[[0,"rgba(255,210,110,.7)"],[1,"rgba(255,150,60,0)"]]); circ(g,x,y,15); g.fill(); }
+  g.fillStyle="#3a2414"; g.fillRect(x-3.5,y-10,7,3); g.fillRect(x-3.5,y+7.5,7,3);
+  g.fillStyle=on?rad(g,x-2,y-3,1,x,y,9,[[0,"#ffe9a0"],[.5,"#ff5a3a"],[1,"#a8141c"]]):lin(g,x-7,0,x+7,0,[[0,"#3a2a24"],[.5,"#6a4a40"],[1,"#2a1a14"]]);
+  ell(g,x,y,7.5,8.5); g.fill(); ol(g,1,"rgba(40,15,5,.9)");
+}
+function drawHUD(){
+  var g=ctx;
+  g.fillStyle=lin(g,0,0,0,HUDH,[[0,"rgba(70,30,14,.92)"],[1,"rgba(40,16,6,.88)"]]); g.fillRect(0,0,W,HUDH);
+  g.fillStyle="rgba(255,214,140,.5)"; g.fillRect(0,HUDH-1.5,W,1.5);
+  for(var i=0;i<G.D.lives;i++) lanternIcon(g,20+i*24,20,i<G.lives);
+  function txt(s,x,y,font,col,align){ g.font=font; g.textAlign=align||"left"; g.textBaseline="middle"; g.fillStyle="rgba(0,0,0,.55)"; g.fillText(s,x+1,y+1.5); g.fillStyle=col; g.fillText(s,x,y); }
+  txt("第 "+(G.stage+1)+" / "+STAGES.length+" 關・"+STAGES[G.stage].name,G.D.lives*24+24,20,"bold 15px "+SANS,"#fff2dc");
+  var bx=W/2+40, bw=170, fr=G.quota?1-G.toSpawn/G.quota:0;
+  txt("繡球還有 "+G.toSpawn+" 顆",bx-8,20,"bold 12px "+SANS,"#f4d2b0","right");
+  rr(g,bx,13,bw,14,7); g.fillStyle="rgba(0,0,0,.4)"; g.fill();
+  rr(g,bx+2,15,Math.max(10,(bw-4)*fr),10,5); g.fillStyle=lin(g,0,15,0,25,[[0,"#fff2a8"],[1,"#e8a63a"]]); g.fill();
+  txt("分數 "+G.score,W-14,20,"bold 17px "+SANS,"#ffe27a","right");
+  if(G.banner){
+    var b=G.banner, a=clamp(b.life*2,0,1)*clamp((b.max-b.life)*6,0,1), y=H*.42;
+    g.globalAlpha=a; g.font="bold 34px "+KAI; var tw0=g.measureText(b.t).width; g.font="bold 19px "+SANS;
+    var tw=Math.max(tw0,b.sub?g.measureText(b.sub).width:0)+70;
+    rr(g,W/2-tw/2,y-34,tw,b.sub?84:64,16); g.fillStyle="rgba(60,20,8,.88)"; g.fill(); g.strokeStyle="rgba(255,214,120,.8)"; g.lineWidth=2; g.stroke();
+    g.textAlign="center"; g.textBaseline="middle"; g.font="bold 34px "+KAI;
+    g.fillStyle=lin(g,0,y-16,0,y+16,[[0,"#fff6c8"],[1,"#ffc93a"]]); g.fillText(b.t,W/2,y-2);
+    if(b.sub){ g.font="bold 19px "+SANS; g.fillStyle="#fbe8d0"; g.fillText(b.sub,W/2,y+32); }
+    g.globalAlpha=1;
+  }
+  if(paused){ g.fillStyle="rgba(40,16,6,.55)"; g.fillRect(0,HUDH,W,H-HUDH); g.fillStyle="#fff"; g.font="bold 36px "+SANS; g.textAlign="center"; g.textBaseline="middle"; g.fillText("暫停中",W/2,H/2+20); }
+}
+
+var last=performance.now(), acc=0;
+function frame(now){
+  var dt=Math.min(.1,(now-last)/1000); last=now; acc=Math.min(acc+dt,.25);
+  while(acc>=STEP){ step(STEP); acc-=STEP; }
+  render();
+  requestAnimationFrame(frame);
+}
+
+/* ============================================================
+   六、發射台（目前的繡球與下一顆）
+   ============================================================ */
+var panelKey="", fbTimer=0;
+function setFb(msg,cls){ var el=$("fb"); if(!el) return; el.textContent=msg||""; el.className="qfb"+(cls?" "+cls:""); clearTimeout(fbTimer); if(msg) fbTimer=setTimeout(function(){ var e2=$("fb"); if(e2){ e2.textContent=""; e2.className="qfb"; } },4200); }
+function paintBall(id,o,mode){
+  var c=$(id); if(!c||!o) return; var g=c.getContext("2d"), s=c.width/BS;
+  g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,c.width,c.height); g.setTransform(s,0,0,s,c.width/2,c.height/2); drawBallRaw(g,o,mode);
+}
+function refreshPanel(force){
+  var k=!G||state!=="play" ? "idle|"+state : [G.cur.c,G.cur.t,G.nxt.c,G.phase,paused?1:0,G.diff,FONTV].join("|");
+  if(k===panelKey && !force) return; panelKey=k;
+  var el=$("launch"), fbOld=$("fb"), fbTxt=fbOld?fbOld.textContent:"", fbCls=fbOld?fbOld.className:"qfb";
+  if(!G||state!=="play"){ el.innerHTML='<p class="lidle">舞獅嘴裡的繡球會顯示在這裡。輸入姓名，按「開始遊戲」！</p><p class="qfb" id="fb"></p>'; return; }
+  var D0=G.D, c=G.cur, busy=G.phase!=="run"||paused;
+  var chip=D0.mark?'<span class="tchip" style="background:'+(D0.color?TCOL[c.t]:"#fff")+';color:'+(D0.color&&!TDARK[c.t]?"#fff":"#3a2214")+'">'+TNAME[c.t]+'</span>':'';
+  el.innerHTML='<canvas class="big" id="cur-cv" width="152" height="152"></canvas>'+
+    '<div class="linfo"><div class="lbl">舞獅嘴裡的繡球</div><div><span class="lch">'+esc(c.c)+'</span>'+
+    (D0.zy?'<span class="lzy">'+esc(c.z)+'<small>'+esc(c.p)+'</small></span>':'')+chip+'</div>'+
+    '<div class="lw">例詞：'+esc(c.w)+'</div></div>'+
+    '<div class="lnext"><span>下一顆</span><canvas id="nxt-cv" width="96" height="96"></canvas><span>'+esc(G.nxt.c)+'</span></div>'+
+    '<div class="lbtns"><button type="button" data-act="swap"'+(busy?" disabled":"")+'>🔄 交換</button><button type="button" data-act="say"'+(canSpeak()?"":" disabled")+'>🔊 聽一聽</button></div>'+
+    '<p class="qfb" id="fb"></p>';
+  var f=$("fb"); f.textContent=fbTxt; f.className=fbCls;
+  paintBall("cur-cv",c,D0); paintBall("nxt-cv",G.nxt,D0);
+}
+$("launch").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b||b.disabled) return;
+  if(b.dataset.act==="swap"){ audio(); swapBall(); }
+  else if(b.dataset.act==="say"){ sayCur(); }
+});
+function sayCur(){ if(G&&G.cur) speak(G.cur.w); }
+
+/* ============================================================
+   七、操作：滑鼠、觸控、鍵盤
+   ============================================================ */
+function toCv(e){ var rc=cv.getBoundingClientRect(); return {x:(e.clientX-rc.left)/rc.width*W, y:(e.clientY-rc.top)/rc.height*H}; }
+function aimAt(p){ var L=STAGES[G.stage].lion; G.aim=Math.atan2(p.y-L[1],p.x-L[0]); }
+cv.addEventListener("pointermove",function(e){ if(!G||state!=="play"||paused) return; if(e.pointerType==="mouse") aimAt(toCv(e)); });
+cv.addEventListener("pointerdown",function(e){
+  if(!G||state!=="play"||paused) return;
+  audio();
+  var p=toCv(e), L=STAGES[G.stage].lion;
+  if(e.button===2 || Math.hypot(p.x-L[0],p.y-L[1])<54){ swapBall(); return; }
+  aimAt(p); shoot();
+});
+cv.addEventListener("contextmenu",function(e){ e.preventDefault(); });
+document.addEventListener("keydown",function(e){
+  var tag=(e.target&&e.target.tagName)||""; if(tag==="INPUT") return;
+  if(!ov.hidden){
+    if(/^(Digit|Numpad)[1-3]$/.test(e.code)){ var lv=ov.querySelectorAll(".lv"), n=+e.code.slice(-1)-1; if(lv[n]){ e.preventDefault(); lv[n].click(); } }
+    return;
+  }
+  if(!G||state!=="play") return;
+  if(e.code==="Space"){ e.preventDefault(); togglePause(); return; }
+  if(paused) return;
+  if(e.code==="ArrowLeft"||e.code==="KeyA"){ e.preventDefault(); G.keys.left=true; }
+  else if(e.code==="ArrowRight"||e.code==="KeyD"){ e.preventDefault(); G.keys.right=true; }
+  else if(e.code==="ArrowUp"||e.code==="KeyW"||e.code==="Enter"){ e.preventDefault(); if(!e.repeat){ audio(); shoot(); } }
+  else if(e.code==="ArrowDown"||e.code==="KeyS"){ e.preventDefault(); if(!e.repeat){ audio(); swapBall(); } }
+  else if(e.code==="KeyR"){ sayCur(); }
+});
+document.addEventListener("keyup",function(e){
+  if(!G) return;
+  if(e.code==="ArrowLeft"||e.code==="KeyA") G.keys.left=false;
+  if(e.code==="ArrowRight"||e.code==="KeyD") G.keys.right=false;
+});
+
+/* ============================================================
+   八、音效與語音
+   ============================================================ */
+var AC=null;
+function audio(){ if(!$("o-sfx").checked) return null;
+  try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==="suspended") AC.resume(); return AC; }catch(e){ return null; } }
+function beep(f1,f2,dur,type,vol,delay){ var ac=audio(); if(!ac) return;
+  try{ var t=ac.currentTime+(delay||0), o=ac.createOscillator(), g=ac.createGain(); o.type=type||"square";
+  o.frequency.setValueAtTime(f1,t); if(f2) o.frequency.linearRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(vol||.05,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+dur+.02); }catch(e){} }
+function sShoot(){ beep(520,980,.09,"triangle",.05); }
+function sSwap(){ beep(700,500,.07,"sine",.04); beep(500,700,.07,"sine",.04,.07); }
+function sThunk(){ beep(180,120,.07,"square",.035); }
+function sRight(){ beep(660,0,.08,"triangle",.05); beep(880,0,.1,"triangle",.05,.07); }
+function sWrong(){ beep(300,160,.22,"sawtooth",.035); }
+function sPop(n,lv){ var base=523*Math.pow(1.12,Math.min(lv-1,6)); for(var i=0;i<Math.min(n,6);i++) beep(base*Math.pow(1.06,i*2),0,.1,"triangle",.06,i*.045); }
+function sWord(){ [784,988,1319].forEach(function(f,i){ beep(f,0,.16,"sine",.06,i*.09); }); }
+function sBeat(){ beep(90,60,.12,"sine",.12); beep(80,55,.12,"sine",.1,.16); }
+function sGong(v){ var ac=audio(); if(!ac) return; v=v||1;
+  try{ var t=ac.currentTime; [[110,1],[164,.6],[221,.45],[298,.25]].forEach(function(p){ var o=ac.createOscillator(), g=ac.createGain(); o.type="sine"; o.frequency.setValueAtTime(p[0]*1.02,t); o.frequency.exponentialRampToValueAtTime(p[0],t+1.2);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.09*p[1]*v,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+1.8*v+.3); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+2.2); }); }catch(e){} }
+function sLose(){ beep(420,90,.7,"sawtooth",.05,.2); }
+function sClear(){ [523,659,784,1047].forEach(function(f,i){ beep(f,0,.18,"triangle",.07,i*.11); }); }
+function sGoal(){ [523,659,784,1047,1319].forEach(function(f,i){ beep(f,0,.22,"triangle",.08,i*.13); }); }
+function canSpeak(){ return ("speechSynthesis" in window) && $("o-tts").checked; }
+var VOICE=null;
+function pickVoice(){ try{ var vs=speechSynthesis.getVoices();
+  VOICE=vs.filter(function(v){ return /zh[-_]TW/i.test(v.lang); })[0]||vs.filter(function(v){ return /^zh/i.test(v.lang); })[0]||null; }catch(e){} }
+if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function speak(text){
+  if(!canSpeak()) return;
+  try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(text); u.lang="zh-TW"; if(VOICE) u.voice=VOICE; u.rate=.85; speechSynthesis.speak(u); }catch(e){}
+}
+
+/* ============================================================
+   九、開始、暫停、結束
+   ============================================================ */
+var ov=$("ov");
+function showOv(html){ ov.innerHTML='<div class="card">'+html+'</div>'; ov.hidden=false; }
+function hideOv(){ ov.hidden=true; ov.innerHTML=""; }
+var toastTimer=0;
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.hidden=false; clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.hidden=true; },1700); }
+function levelsHTML(){
+  return '<div class="levels">'+Object.keys(DIFFS).map(function(k){ var D0=DIFFS[k];
+    return '<button class="lv'+(k===diffKey?' on':'')+'" data-lv="'+k+'" type="button"><b>'+D0.label+'</b><span>'+D0.note+'</span></button>'; }).join("")+'</div>';
+}
+function stagesHTML(){
+  var u=unlocked(); if(startSel>=u) startSel=0;
+  return '<p class="hint">從第幾關開始（打過的關卡會開放）：</p><div class="stages">'+STAGES.map(function(st,i){
+    var lock=i>=u; return '<button class="sg'+(i===startSel?' on':'')+'" data-sg="'+i+'" type="button"'+(lock?' disabled':'')+'><b>'+(lock?'🔒':(i+1))+'</b><span>'+esc(st.name)+'</span></button>'; }).join("")+'</div>';
+}
+function showTitle(){
+  showOv('<div class="eyebrow">第六冊 第五課・新年的風俗</div><h2>把繡球射到同聲調的字旁邊！</h2>'+
+    '<p>繡球沿著軌道滾向銅鑼。舞獅嘴裡的繡球上有一個字，點畫面把它射到<b>同聲調</b>的字旁邊，三顆以上同聲調連在一起就會消失。別讓繡球滾進銅鑼喔！</p>'+
+    '<p class="hint">選難易度：越難分數越高。</p>'+levelsHTML()+stagesHTML()+
+    '<button class="primary" data-act="start" type="button">開始遊戲</button>');
+}
+function togglePause(){
+  if(!G||state!=="play") return;
+  paused=!paused; $("btn-pause").textContent=paused?"繼續":"暫停";
+  if(paused){ try{ speechSynthesis.cancel(); }catch(e){} G.keys={}; }
+  refreshPanel(true);
+}
+function fmt(s){ s=Math.round(s); return Math.floor(s/60)+":"+("0"+s%60).slice(-2); }
+function uniq(a){ var m={}, o=[]; a.forEach(function(x){ if(!m[x]){ m[x]=1; o.push(x); } }); return o; }
+function endGame(reason){
+  if(state!=="play") return;
+  state="result"; paused=false;
+  $("btn-quit").hidden=true; $("btn-pause").hidden=true;
+  G.reason=reason; G.seconds=Math.round(G.seconds); G.proj=null;
+  if(reason==="完成"){ G.bonus=Math.round(G.lives*300*G.D.mult); G.score+=G.bonus; sGoal(); }
+  var acc=G.total?Math.round(G.right/G.total*100):0;
+  refreshPanel(true);
+  var agg={}, order=[];
+  G.wrong.forEach(function(w){ var a=agg[w.c]; if(!a){ a=agg[w.c]={c:w.c,t:w.t,z:w.z,n:0,nb:[]}; order.push(a); } a.n++; w.nb.forEach(function(x){ a.nb.push(x.c+"（"+TNAME[x.t]+"）"); }); });
+  var wl=order.length ? '<ol class="wronglist">'+order.map(function(a){
+      return "<li><b>"+esc(a.c)+"</b> "+esc(a.z)+" 是"+TNAME[a.t]+"　放錯 "+a.n+" 次（放在 "+esc(uniq(a.nb).join("、"))+" 旁邊）</li>"; }).join("")+"</ol>"
+    : '<p class="hint">'+(G.total?'每一顆都放在同聲調的字旁邊，太厲害了！':'這一局還沒有射中軌道上的繡球。')+'</p>';
+  var words=uniq(G.wordList);
+  clearTimeout(toastTimer); $("toast").hidden=true;
+  var title=reason==="完成"?(G.start===0?"九關全部過關，舞獅表演大成功！":"打到最後一關了，舞獅表演大成功！"):(reason==="燈籠全熄了"?"燈籠全熄了，再挑戰一次！":"本次遊戲成績");
+  showOv('<div class="eyebrow">'+esc(G.school)+'　'+esc(G.cls)+'　'+esc(G.name)+'　'+G.D.label+'</div>'+
+    '<h2>'+title+'</h2>'+
+    '<div class="stat"><div><b>'+G.score+'</b><span>分數</span></div><div><b>'+G.right+'/'+G.total+'</b><span>放對聲調</span></div><div><b>'+acc+'%</b><span>正確率</span></div>'+
+    '<div><b>'+G.stagesDone+'/'+STAGES.length+'</b><span>過關（從第 '+(G.start+1)+' 關開始）</span></div><div><b>'+G.cleared+'</b><span>消掉繡球</span></div><div><b>'+fmt(G.seconds)+'</b><span>花費時間</span></div></div>'+
+    (G.bonus?'<p class="hint">還剩 '+G.lives+' 盞燈籠，加分 '+G.bonus+'！</p>':'')+
+    '<p class="hint">最多連鎖 ×'+G.maxChain+'・最多連續放對 '+G.best+' 次・組成詞語 '+G.words+' 次'+(words.length?'：</p><div class="wchips">'+words.map(function(w){ return "<span>"+esc(w)+"</span>"; }).join("")+'</div>':'</p>')+
+    '<p class="hint">要再練習的字</p>'+wl+
+    '<p class="sync" id="sync2"></p>'+
+    '<p class="hint">再玩一次可以換難易度：</p>'+levelsHTML()+stagesHTML()+
+    '<button class="primary" data-act="start" type="button">再玩一次</button>');
+  if(!G.sent){ G.sent=true; upload(record(acc)); }
+}
+function record(acc){
+  return {id:G.id, school:G.school, cls:G.cls, name:G.name, ip:IP,
+    score:G.score, right:G.right, total:G.total, acc:acc, diff:G.D.label, mult:G.D.mult, seconds:G.seconds,
+    stages:G.stagesDone, cleared:G.cleared, maxChain:G.maxChain, words:G.words, wordList:uniq(G.wordList).join("、"),
+    misses:G.misses, lives:G.lives, best:G.best, wrongCount:G.wrong.length,
+    wrong:G.wrong.map(function(w){ return w.c+"("+TNAME[w.t]+")→"+w.nb.map(function(x){ return x.c+"("+TNAME[x.t]+")"; }).join("、"); }).join("；").slice(0,2000),
+    reason:G.reason, lesson:LESSON, ua:navigator.userAgent.slice(0,180), startStage:G.start+1};
+}
+ov.addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.lv){ diffKey=b.dataset.lv; lsSet(LS.diff,diffKey);
+    Array.prototype.forEach.call(ov.querySelectorAll(".lv"),function(x){ x.classList.toggle("on",x.dataset.lv===diffKey); }); return; }
+  if(b.dataset.sg!==undefined){ startSel=+b.dataset.sg; lsSet(LS.start,String(startSel));
+    Array.prototype.forEach.call(ov.querySelectorAll(".sg"),function(x){ x.classList.toggle("on",+x.dataset.sg===startSel); }); return; }
+  if(b.dataset.act==="start") tryStart();
+});
+function tryStart(){
+  var nm=$("f-name").value.trim();
+  if(!nm){ $("f-name").focus(); toast("請先輸入姓名"); return; }
+  lsSet(LS.sc,$("f-school").value.trim()); lsSet(LS.cl,$("f-class").value.trim()); lsSet(LS.nm,nm);
+  audio(); newGame();
+  cv.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("btn-start").addEventListener("click",function(){ if(state==="play"){ toast("遊戲進行中"); return; } tryStart(); });
+$("btn-pause").addEventListener("click",togglePause);
+$("btn-quit").addEventListener("click",function(){ if(G&&state==="play") endGame("中途結束"); });
+document.addEventListener("visibilitychange",function(){ last=performance.now(); if(document.hidden && G && state==="play" && !paused) togglePause(); });
+
+/* ============================================================
+   十、成績上傳（Google 試算表）
+   ============================================================ */
+var IP="";
+(function(){
+  try{
+    var ctl=window.AbortController?new AbortController():null;
+    if(ctl) setTimeout(function(){ ctl.abort(); },3500);
+    fetch("https://api.ipify.org?format=json",ctl?{signal:ctl.signal}:{}).then(function(r){ return r.json(); })
+      .then(function(o){ IP=(o&&o.ip)||""; }).catch(function(){});
+  }catch(e){}
+})();
+function endpoint(){ var C=window.GAME_CONFIG; if(C && String(C.ENDPOINT||"").trim()) return C.endpointFor(GAME_ID); return (ENDPOINT||"").trim(); }
+function token(){ var C=window.GAME_CONFIG; return String((C && C.TOKEN) || TOKEN || "").trim(); }
+function withToken(url,extra){
+  var q=[]; if(extra) q.push(extra); if(token()) q.push("token="+encodeURIComponent(token()));
+  return q.length ? url+(url.indexOf("?")<0?"?":"&")+q.join("&") : url;
+}
+function setSync(msg,cls){
+  [$("sync"),$("sync2")].forEach(function(el){ if(!el) return; el.textContent=msg||""; el.className="sync"+(cls?" "+cls:""); });
+}
+function queueGet(){ try{ return JSON.parse(lsGet(LS.q,"[]"))||[]; }catch(e){ return []; } }
+function queueSet(a){ lsSet(LS.q,JSON.stringify(a.slice(-80))); }
+function sendRec(rec){
+  var url=endpoint(); if(!url) return Promise.reject(new Error("no-endpoint"));
+  var payload={}; for(var k in rec) if(Object.prototype.hasOwnProperty.call(rec,k)) payload[k]=rec[k];
+  if(!payload.ip) payload.ip=IP;
+  payload.token=token();
+  var body=JSON.stringify(payload);
+  return fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body})
+    .then(function(r){ return r.json(); })
+    .then(function(o){ if(o&&o.ok) return o; var m=(o&&o.error)?o.error:"server"; var err=new Error(m); err.fatal=/token/.test(m); throw err; })
+    .catch(function(err){
+      if(err&&err.fatal) throw err;
+      return fetch(url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body})
+        .then(function(){ return {ok:true,blind:true}; });
+    });
+}
+function upload(rec){
+  if(!endpoint()){ setSync("老師還沒有設定成績試算表，本次成績只顯示在畫面上。"); return; }
+  setSync("成績上傳中…","busy");
+  sendRec(rec).then(function(o){
+    setSync(o.blind?"成績已送出（無法確認結果，請開試算表查看）。":"成績已寫入 Google 試算表。","ok");
+  },function(err){
+    if(err&&err.fatal){ setSync("成績沒有寫入（通行碼不符），請通知老師。","bad"); return; }
+    var q=queueGet(); q.push(rec); queueSet(q);
+    setSync("上傳失敗，已暫存在本機（共 "+q.length+" 筆），連上網後按「補傳待上傳成績」。","bad");
+  });
+}
+function flushQueue(){
+  var q=queueGet();
+  if(!q.length){ setSync("目前沒有待上傳的成績。"); return; }
+  if(!endpoint()){ setSync("老師還沒有設定成績試算表，無法補傳。","bad"); return; }
+  setSync("補傳 "+q.length+" 筆成績…","busy");
+  var left=[], i=0;
+  (function next(){
+    if(i>=q.length){ queueSet(left); setSync(left.length?"仍有 "+left.length+" 筆補傳失敗。":"待上傳成績已全部補傳完成。",left.length?"bad":"ok"); return; }
+    var rec=q[i++]; sendRec(rec).then(next,function(){ left.push(rec); next(); });
+  })();
+}
+$("btn-flush").addEventListener("click",flushQueue);
+$("btn-test").addEventListener("click",function(){
+  if(!endpoint()){ setSync("老師還沒有設定成績試算表。","bad"); return; }
+  setSync("測試中…","busy");
+  fetch(withToken(endpoint(),"top=1")).then(function(r){ return r.json(); }).then(function(o){
+    if(o&&o.ok) setSync("連線成功，試算表裡目前有 "+o.count+" 筆紀錄。","ok");
+    else setSync("連上了，但試算表回覆："+((o&&o.error)||"未知錯誤"),"bad");
+  }).catch(function(){ setSync("連不上試算表，請通知老師檢查設定。","bad"); });
+});
+function loadLeaderboard(){
+  var url=endpoint(), msg=$("lb-msg"), tb=$("lb-table"); tb.innerHTML="";
+  if(!url){ msg.textContent="老師還沒有設定成績試算表，無法讀取排行榜。"; return; }
+  msg.textContent="讀取中…";
+  fetch(withToken(url,"top=15")).then(function(r){ return r.json(); }).then(function(o){
+    if(o&&o.ok===false&&/token/.test(o.error||"")){ msg.textContent="通行碼不符，無法讀取排行榜。"; return; }
+    if(!o||!o.ok||!o.list) throw new Error("bad");
+    if(!o.list.length){ msg.textContent="試算表裡還沒有成績。"; return; }
+    msg.textContent="共 "+o.count+" 筆紀錄，以下為每個人的最高分。";
+    tb.innerHTML="<tr><th></th><th>姓名</th><th>班級</th><th>學校</th><th>難易度</th><th class='sc'>最高分</th><th class='sc'>過關</th></tr>"+
+      o.list.map(function(x,i){ return "<tr><td class='n'>"+(i+1)+"</td><td>"+esc(x.name||"")+"</td><td>"+esc(x.cls||"")+"</td><td>"+esc(x.school||"")+
+        "</td><td>"+esc(x.diff||"")+"</td><td class='sc'>"+x.score+"</td><td class='sc'>"+(x.stages||0)+" / "+STAGES.length+"</td></tr>"; }).join("");
+  }).catch(function(){ msg.textContent="讀不到排行榜，請通知老師檢查設定。"; });
+}
+$("lb-box").addEventListener("toggle",function(){ if($("lb-box").open) loadLeaderboard(); });
+
+/* ============================================================
+   十一、參考區與啟動
+   ============================================================ */
+function toneSVG(t,col){
+  var p=TPTS[t], d;
+  if(t===3) d="M2 "+(2+p[0][1]*16)+" Q"+(2+26*.42)+" "+(2+16*1.25)+" 28 "+(2+p[2][1]*16);
+  else d=p.map(function(q,i){ return (i?"L":"M")+(2+q[0]*26)+" "+(2+q[1]*16); }).join(" ");
+  return '<svg viewBox="0 0 30 20" aria-hidden="true"><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+$("tones").innerHTML=TONES.map(function(t){
+  return '<div class="tn">'+toneSVG(t,TDARK[t]?"#3a2214":TCOL[t])+'<div><b>'+TNAME[t]+'</b> '+TMARK[t]+'<br><small>'+BYT[t].length+' 個字</small></div><i style="background:'+TCOL[t]+';box-shadow:0 0 0 1.5px #3a2214" title="初級的繡球顏色"></i></div>'; }).join("");
+$("pool-box").innerHTML='<p class="hint">這些字的聲調照課本的讀音。例詞的讀音就是遊戲朗讀的讀音。</p>'+TONES.map(function(t){
+  return '<div class="tgroup"><h3><i style="background:'+TCOL[t]+'"></i>'+TNAME[t]+'（'+BYT[t].length+'）</h3><div class="chips">'+
+    BYT[t].map(function(o){ return "<span class='hz'>"+esc(o.c)+"<small>"+esc(o.z)+"　"+esc(o.w)+"</small></span>"; }).join("")+'</div></div>'; }).join("")+
+  (WORDS.length?'<div class="tgroup"><h3>組成詞語有加分</h3><div class="wchips">'+WORDS.map(function(w){ return "<span>"+esc(w)+"</span>"; }).join("")+'</div></div>':'');
+if(TEXT.length) $("lesson-text").innerHTML=TEXT.map(function(t){ return "<p><span class='sp'>"+esc(t[0])+"：</span>"+esc(t[1])+"</p>"; }).join("");
+else $("text-box").hidden=true;
+if(VOCAB.length){
+  $("vocab-n").textContent=VOCAB.length;
+  $("vocab-table").innerHTML="<tr><th></th><th>生詞</th><th>注音</th><th>拼音</th><th>英譯</th></tr>"+
+    VOCAB.map(function(o,i){ return "<tr><td class='n'>"+(i+1)+"</td><td class='w'>"+esc(o.w)+"</td><td>"+esc(o.z)+"</td><td>"+esc(o.p)+"</td><td>"+esc(o.e)+"</td></tr>"; }).join("");
+}else $("vocab-box").hidden=true;
+
+$("f-school").value=lsGet(LS.sc,DEFAULT_SCHOOL)||DEFAULT_SCHOOL;
+$("f-class").value=lsGet(LS.cl,DEFAULT_CLASS)||DEFAULT_CLASS;
+$("f-name").value=lsGet(LS.nm,"");
+var OPTS=["o-tts","o-aim","o-sfx"];
+try{ var op=JSON.parse(lsGet(LS.opt,"{}")); OPTS.forEach(function(id){ if(id in op) $(id).checked=!!op[id]; }); }catch(e){}
+OPTS.forEach(function(id){ $(id).addEventListener("change",function(){
+  var o={}; OPTS.forEach(function(k){ o[k]=$(k).checked; }); lsSet(LS.opt,JSON.stringify(o)); refreshPanel(true); }); });
+
+fitCanvas(); window.addEventListener("resize",fitCanvas);
+initDemo(); showTitle(); refreshPanel(true);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ FONTV++; BCACHE={}; refreshPanel(true); });
+requestAnimationFrame(frame);
+
+/* 測試用：讓自動測試可以讀取遊戲狀態（一般使用不會用到） */
+window.__lionBall={get G(){ return G; }, get state(){ return state; }, step:step, shoot:shoot, swap:swapBall, jump:function(i){ if(G) startStage(i,false); }, PATHS:PATHS, STAGES:STAGES};
+})();
+</script>
+</body>
+</html>
